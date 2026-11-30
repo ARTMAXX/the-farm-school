@@ -169,13 +169,13 @@ export function SiteFooter() {
           </ul>
           <p className="max-w-[46ch]">
             {SITE.credits} {SITE.venuePartner}
-            <span className="block mt-2">
+            <span className="block mt-2 text-sm text-paper-soft">
               Website by{' '}
               <a
                 href="https://rahulchandaphotography.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-paper underline underline-offset-4 hover:text-ochre"
+                className="font-semibold text-paper underline decoration-ochre underline-offset-4 hover:text-ochre"
               >
                 Rahul Chanda Photography
               </a>
