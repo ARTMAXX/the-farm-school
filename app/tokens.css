@@ -1,0 +1,98 @@
+/* The Farm School · "Nature Distilled" design tokens
+ * Brand system specified by the client. Every colour and face used anywhere in
+ * this project is declared here — no literal colour or font-family below this file. */
+:root {
+  /* — space scale — */
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px;
+  --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
+  --space-3xl: 96px; --space-4xl: 144px;
+
+  /* — type scale (fluid) — */
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem;
+  --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem);
+  --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);   /* 84px ceiling */
+  --text-hero: clamp(3rem, 6.4vw + 0.5rem, 6rem);        /* 96px ceiling */
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem);
+  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+
+  /* — motion — */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+
+  /* — functional — */
+  --color-error: oklch(50% 0.17 25);
+  --color-success: oklch(46% 0.11 150);
+
+  /* — layout — */
+  --container: 1440px;
+  --gutter: 48px;
+  --gap-columns: 32px;
+  --section-gap-s: 96px;
+  --section-gap: 128px;
+  --section-gap-l: 168px;
+  --nav-h: 78px;
+
+  /* — z-index — */
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200;
+  --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* — palette: Nature Distilled — */
+  --color-paper: #f7f5ee;        /* warm linen — primary canvas */
+  --color-paper-2: #ece7dc;      /* soft oat — secondary surface */
+  --color-paper-3: #fcfbf7;      /* warm alabaster — elevated card */
+  --color-ink: #1a241b;          /* forest charcoal — primary text */
+  --color-ink-2: #4a554b;        /* muted earth — body text (7:1 on paper) */
+  --color-muted: #4a554b;        /* labels and metadata */
+  --color-dim: #4a554b;          /* tertiary metadata */
+  --color-rule: rgba(26, 36, 27, 0.12); /* hairline borders */
+  --color-accent: #2d4a32;       /* deep canopy green */
+  --color-accent-ink: #f7f5ee;   /* type on canopy green (8.9:1) */
+  --color-sage: #6b856e;         /* sage leaf — decorative, large type only */
+  --color-ochre: #c47d4e;        /* terracotta — rules, marks, fills, never small text */
+  --color-forest: #1a241b;       /* deep footer / inverted bands */
+  --color-focus: #9c5f35;        /* terracotta focus ring, 4.6:1 on linen */
+  --color-whatsapp: #25d366;
+
+  /* derived shades — declared here so no rule below invents a colour */
+  --color-accent-hover: #243d29;
+  --color-ochre-hover: #b36f43;
+  --color-ochre-deep: #a05e37;   /* ochre carrying type — 4.6:1 with linen */
+  --color-ochre-deep-hover: #8a4f2d;
+  --color-accent-soft: rgba(45, 74, 50, 0.08);
+  --color-accent-line: rgba(45, 74, 50, 0.35);
+  --color-accent-ring: rgba(45, 74, 50, 0.16);
+  --color-paper-blur: rgba(247, 245, 238, 0.9);
+  --color-backdrop: rgba(26, 36, 27, 0.55);
+  --color-scrim-strong: rgba(26, 36, 27, 0.78);
+  --color-scrim-clear: rgba(26, 36, 27, 0);
+  --color-onforest-line: rgba(247, 245, 238, 0.4);
+  --color-onforest-soft: rgba(247, 245, 238, 0.14);
+  --color-paper-soft: rgba(247, 245, 238, 0.8);
+
+  /* — typefaces — */
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: "Space Mono", ui-monospace, monospace;
+  --display-weight: 500;
+  --tracking-display: -0.02em;
+
+  /* — surfaces — */
+  --radius-card: 3px;
+  --radius-pill: 999px;
+  --rule-hair: 1px;
+  --shadow-card: 0 1px 2px rgba(26, 36, 27, 0.05);
+  --shadow-lift: 0 18px 40px -24px rgba(26, 36, 27, 0.4);
+  --grain-opacity: 0.035;
+}
+
+/* dark inverted bands carry their own focus colour */
+.on-forest {
+  --color-focus: #f7f5ee;
+  --color-rule: rgba(247, 245, 238, 0.18);
+  --color-muted: #b9c2b8;
+  --color-dim: #8f998e;
+}

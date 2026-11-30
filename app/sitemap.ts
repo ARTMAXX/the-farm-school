@@ -1,0 +1,26 @@
+// The Farm School - sitemap.xml
+import type { MetadataRoute } from 'next';
+
+const SITE = 'https://thefarmschool.in';
+
+const PAGES = [
+  '',
+  '/about',
+  '/programs',
+  '/campus',
+  '/events',
+  '/admissions',
+  '/privacy',
+  '/media-consent',
+  '/booking-terms',
+  '/accessibility',
+];
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return PAGES.map(path => ({
+    url: `${SITE}${path || '/'}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly' as const,
+    priority: path === '' ? 1 : 0.8,
+  }));
+}

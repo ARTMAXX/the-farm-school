@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+.vercel/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+shots/
+public/WhatsApp Image*.jpeg
