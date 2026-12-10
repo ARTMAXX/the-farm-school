@@ -5,8 +5,11 @@
 
 import { useCallback, useEffect, useRef } from 'react';
 
-const VIDEO_SRC =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260826_041744_63efcd78-bf7d-4039-99e2-2461e8a61903.mp4';
+// Served from the same origin so the browser does not wait on a third-party
+// host, and the poster is the video's own first frame so nothing appears to
+// swap once the clip is ready.
+const VIDEO_SRC = '/assets/video/hero-scrub-h264.mp4';
+const POSTER_SRC = '/assets/video/hero-poster.jpg';
 const SENSITIVITY = 0.8;
 
 export function HeroBackground() {
@@ -77,7 +80,7 @@ export function HeroBackground() {
         className="w-full h-full object-cover"
         style={{ objectPosition: '70% center' }}
         src={VIDEO_SRC}
-        poster="/assets/hero/home-hero.jpg"
+        poster={POSTER_SRC}
         muted
         playsInline
         preload="auto"
