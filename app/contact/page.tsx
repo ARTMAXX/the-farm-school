@@ -4,7 +4,7 @@ import { Redirect } from '@/components/layout/Redirect';
 
 export const metadata: Metadata = {
   title: 'Admissions & Contact',
-  alternates: { canonical: 'https://thefarmschool.in/admissions' },
+  alternates: { canonical: 'https://thefarmschool.co.in/admissions' },
 };
 
 export default function Page() {

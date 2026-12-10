@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: 'Programs & Curriculum',
   description:
     'Early Years Seedlings, Primary Explorers, Middle Years Stewards and weekend farm workshops: daily rhythm, learning outcomes and the farm-to-table kitchen at The Farm School.',
-  alternates: { canonical: 'https://thefarmschool.in/programs' },
+  alternates: { canonical: 'https://thefarmschool.co.in/programs' },
 };
 
 export default function ProgramsPage() {

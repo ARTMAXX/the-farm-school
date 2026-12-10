@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: 'Our Philosophy & Story',
   description:
     'Why learning belongs outdoors: the story, the people and the head, hand and heart framework behind The Farm School near Dehradun.',
-  alternates: { canonical: 'https://thefarmschool.in/about' },
+  alternates: { canonical: 'https://thefarmschool.co.in/about' },
 };
 
 const FRAMEWORK_MARK: Record<string, string> = {

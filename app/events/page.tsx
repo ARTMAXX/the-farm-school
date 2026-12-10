@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: 'Events & Picnics',
   description:
     'The Community Picnic on Sunday, 6 December 2026 at Banjarewala Grunt Village: nine farm experiences, seasonal workshops, school learning journeys and family retreats through the year.',
-  alternates: { canonical: 'https://thefarmschool.in/events' },
+  alternates: { canonical: 'https://thefarmschool.co.in/events' },
 };
 
 export default function EventsPage() {

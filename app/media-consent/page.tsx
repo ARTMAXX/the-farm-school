@@ -5,7 +5,7 @@ import { PolicyLayout } from '@/components/shared/PolicyLayout';
 export const metadata: Metadata = {
   title: 'Media Consent',
   description: 'How The Farm School records, publishes and removes photographs and video of participants, especially children.',
-  alternates: { canonical: 'https://thefarmschool.in/media-consent' },
+  alternates: { canonical: 'https://thefarmschool.co.in/media-consent' },
 };
 
 const SECTIONS = [

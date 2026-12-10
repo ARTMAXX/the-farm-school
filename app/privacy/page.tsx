@@ -5,7 +5,7 @@ import { PolicyLayout } from '@/components/shared/PolicyLayout';
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: 'How The Farm School collects, uses and protects information submitted through enquiries, registrations and forms.',
-  alternates: { canonical: 'https://thefarmschool.in/privacy' },
+  alternates: { canonical: 'https://thefarmschool.co.in/privacy' },
 };
 
 const SECTIONS = [

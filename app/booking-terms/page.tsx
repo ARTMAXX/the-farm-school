@@ -5,7 +5,7 @@ import { PolicyLayout } from '@/components/shared/PolicyLayout';
 export const metadata: Metadata = {
   title: 'Booking & Cancellation',
   description: 'How to confirm a booking at The Farm School, payment, rescheduling, weather, multi-day programmes and cancellation terms.',
-  alternates: { canonical: 'https://thefarmschool.in/booking-terms' },
+  alternates: { canonical: 'https://thefarmschool.co.in/booking-terms' },
 };
 
 const SECTIONS = [

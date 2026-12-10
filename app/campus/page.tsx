@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: 'Campus & Farm Life',
   description:
     'Walk the zones of the campus: organic orchards, pottery and weaving shed, animal sanctuary, mud kitchen and open-air pavilions, and see the photographs and safety practices behind a day here.',
-  alternates: { canonical: 'https://thefarmschool.in/campus' },
+  alternates: { canonical: 'https://thefarmschool.co.in/campus' },
 };
 
 export default function CampusPage() {

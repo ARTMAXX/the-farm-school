@@ -5,7 +5,7 @@ import { PolicyLayout } from '@/components/shared/PolicyLayout';
 export const metadata: Metadata = {
   title: 'Accessibility',
   description: 'Accessibility of this website and of the farm venue, plus how to ask for adjustments before your visit.',
-  alternates: { canonical: 'https://thefarmschool.in/accessibility' },
+  alternates: { canonical: 'https://thefarmschool.co.in/accessibility' },
 };
 
 const SECTIONS = [

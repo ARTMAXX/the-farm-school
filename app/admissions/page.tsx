@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: 'Admissions & Campus Visits',
   description:
     'How admissions work at The Farm School: campus visit, family interaction, trial farm morning and enrollment, plus answers to the questions parents ask and a direct enquiry form.',
-  alternates: { canonical: 'https://thefarmschool.in/admissions' },
+  alternates: { canonical: 'https://thefarmschool.co.in/admissions' },
 };
 
 export default function AdmissionsPage() {

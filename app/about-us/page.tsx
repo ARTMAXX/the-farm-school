@@ -4,7 +4,7 @@ import { Redirect } from '@/components/layout/Redirect';
 
 export const metadata: Metadata = {
   title: 'Our Philosophy',
-  alternates: { canonical: 'https://thefarmschool.in/about' },
+  alternates: { canonical: 'https://thefarmschool.co.in/about' },
 };
 
 export default function Page() {

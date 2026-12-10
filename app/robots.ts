@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
       },
     ],
-    sitemap: 'https://thefarmschool.in/sitemap.xml',
-    host: 'https://thefarmschool.in',
+    sitemap: 'https://thefarmschool.co.in/sitemap.xml',
+    host: 'https://thefarmschool.co.in',
   };
 }

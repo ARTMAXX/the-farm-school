@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title: 'Experiential Learning on a Farm Campus near Dehradun',
   description:
     'The Farm School is an experiential, nature-based learning community at Banjarewala Grunt Village near Biharigarh: farm-to-table days, artisan craft and child-led inquiry for children and families.',
-  alternates: { canonical: 'https://thefarmschool.in/' },
+  alternates: { canonical: 'https://thefarmschool.co.in/' },
 };
 
 const PILLAR_SPAN: Record<string, string> = {

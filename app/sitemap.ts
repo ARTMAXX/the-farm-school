@@ -1,7 +1,7 @@
 // The Farm School - sitemap.xml
 import type { MetadataRoute } from 'next';
 
-const SITE = 'https://thefarmschool.in';
+const SITE = 'https://thefarmschool.co.in';
 
 const PAGES = [
   '',
