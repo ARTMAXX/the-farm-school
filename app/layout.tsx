@@ -90,6 +90,46 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SiteFooter />
           <WhatsAppFloat />
         </Providers>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+(function () {
+  function killBadge(root) {
+    if (!root || !root.querySelectorAll) return;
+    // Netlify injects the badge as an element/iframe containing "Powered by Netlify"
+    var nodes = root.querySelectorAll('iframe, a, div, span, section');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      try {
+        if (
+          (el.tagName === 'IFRAME' && (el.src || '').indexOf('netlify') !== -1) ||
+          (el.textContent || '').trim() === 'Powered by Netlify'
+        ) {
+          el.parentNode && el.parentNode.removeChild(el);
+        }
+      } catch (e) {}
+    }
+  }
+  function start() {
+    killBadge(document);
+    var mo = new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) {
+        for (var j = 0; j < muts[i].addedNodes.length; j++) {
+          killBadge(muts[i].addedNodes[j]);
+        }
+      }
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+})();
+`,
+          }}
+        />
       </body>
     </html>
   );
