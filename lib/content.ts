@@ -237,7 +237,7 @@ export const FARM_VISIT_OPTIONS = [
 export const FARM_CLUB = {
   positioning: 'One Sunday. One Living Classroom. A Lifetime of Learning.',
   description:
-    'Farm Club is a regular Sunday learning community where children become explorers, makers, thinkers and problem-solvers. Instead of one-time visits, children join a continuing, hands-on learning journey.',
+    'Farm Club is a proposed regular Sunday learning community where children become explorers, makers, thinkers and problem-solvers. Instead of one-time visits, children join a continuing, hands-on learning journey.',
   joinSteps: [
     'Register',
     'Choose a membership plan',

@@ -1,5 +1,5 @@
 // The Farm School — shared shell for the four policy pages.
-// Nature Distilled editorial system: linen page, oversized serif header,
+// Field Notebook editorial system: warm paper page and clear display headings,
 // single-measure document column.
 import type { ReactNode } from 'react';
 import { Reveal } from './Reveal';

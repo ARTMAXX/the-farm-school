@@ -1,6 +1,4 @@
-/* The Farm School · "Nature Distilled" design tokens
- * Brand system specified by the client. Every colour and face used anywhere in
- * this project is declared here — no literal colour or font-family below this file. */
+/* The Farm School field-notebook design tokens. Keep shared color and type choices here. */
 :root {
   /* — space scale — */
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px;
@@ -40,109 +38,70 @@
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200;
   --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
 
-  /* — palette: Nature Distilled — */
-  --color-paper: #f7f5ee;        /* warm linen — primary canvas */
-  --color-paper-2: #ece7dc;      /* soft oat — secondary surface */
-  --color-paper-3: #fcfbf7;      /* warm alabaster — elevated card */
-  --color-ink: #1a241b;          /* forest charcoal — primary text */
-  --color-ink-2: #4a554b;        /* muted earth — body text (7:1 on paper) */
-  --color-muted: #4a554b;        /* labels and metadata */
-  --color-dim: #4a554b;          /* tertiary metadata */
-  --color-rule: rgba(26, 36, 27, 0.12); /* hairline borders */
-  --color-accent: #2d4a32;       /* deep canopy green */
-  --color-accent-ink: #f7f5ee;   /* type on canopy green (8.9:1) */
-  --color-sage: #6b856e;         /* sage leaf — decorative, large type only */
-  --color-ochre: #c47d4e;        /* terracotta — rules, marks, fills, never small text */
-  --color-forest: #1a241b;       /* deep footer / inverted bands */
-  --color-focus: #9c5f35;        /* terracotta focus ring, 4.6:1 on linen */
+  /* — field notebook palette — */
+  --color-paper: #e9eae0;        /* warm mineral paper */
+  --color-paper-2: #f0f1e8;      /* pale leaf surface */
+  --color-paper-3: #f7f7f0;      /* raised paper */
+  --color-ink: #1c2317;          /* field-green charcoal */
+  --color-ink-2: #47503e;        /* readable body copy */
+  --color-muted: #68705f;        /* labels and metadata */
+  --color-dim: #68705f;
+  --color-rule: rgba(28, 35, 23, 0.16);
+  --color-accent: #24402a;       /* deep field green */
+  --color-accent-ink: #f3f2e9;
+  --color-sage: #74856a;
+  --color-ochre: #d9a441;        /* honey, used sparingly */
+  --color-forest: #24402a;
+  --color-focus: #8d6420;
   --color-whatsapp: #25d366;
 
-  /* derived shades — declared here so no rule below invents a colour */
-  --color-accent-hover: #243d29;
-  --color-accent-fill: #2d4a32;      /* canopy green as a solid fill */
-  --color-accent-fill-hover: #243d29;
-  --color-on-ochre: #f7f5ee;         /* type on terracotta fills */
-  --color-ochre-hover: #b36f43;
-  --color-ochre-deep: #a05e37;   /* ochre carrying type — 4.6:1 with linen */
-  --color-ochre-deep-hover: #8a4f2d;
-  --color-accent-soft: rgba(45, 74, 50, 0.08);
-  --color-accent-line: rgba(45, 74, 50, 0.35);
-  --color-accent-ring: rgba(45, 74, 50, 0.16);
-  --color-paper-blur: rgba(247, 245, 238, 0.9);
-  --color-backdrop: rgba(26, 36, 27, 0.55);
-  --color-scrim-strong: rgba(26, 36, 27, 0.78);
-  --color-scrim-clear: rgba(26, 36, 27, 0);
-  --color-onforest-line: rgba(247, 245, 238, 0.4);
-  --color-onforest-soft: rgba(247, 245, 238, 0.14);
-  --color-paper-soft: rgba(247, 245, 238, 0.8);
+  /* — derived palette values — */
+  --color-accent-hover: #1a3321;
+  --color-accent-fill: #24402a;
+  --color-accent-fill-hover: #1a3321;
+  --color-on-ochre: #1c2317;
+  --color-ochre-hover: #c58f34;
+  --color-ochre-deep: #d9a441;
+  --color-ochre-deep-hover: #c58f34;
+  --color-accent-soft: rgba(36, 64, 42, 0.09);
+  --color-accent-line: rgba(36, 64, 42, 0.32);
+  --color-accent-ring: rgba(36, 64, 42, 0.18);
+  --color-paper-blur: rgba(233, 234, 224, 0.94);
+  --color-backdrop: rgba(18, 30, 20, 0.56);
+  --color-scrim-strong: rgba(18, 30, 20, 0.72);
+  --color-scrim-clear: rgba(18, 30, 20, 0);
+  --color-onforest-line: rgba(233, 234, 224, 0.36);
+  --color-onforest-soft: rgba(233, 234, 224, 0.12);
+  --color-paper-soft: rgba(243, 242, 233, 0.82);
 
   /* — typefaces — */
-  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
-  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-outlier: "Space Mono", ui-monospace, monospace;
-  --display-weight: 500;
-  --tracking-display: -0.02em;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-ibm-plex-mono), ui-monospace, monospace;
+  --display-weight: 600;
+  --tracking-display: -0.035em;
 
   /* — surfaces — */
-  --radius-card: 3px;
+  --radius-card: 12px;
   --radius-pill: 999px;
   --rule-hair: 1px;
-  --shadow-card: 0 1px 2px rgba(26, 36, 27, 0.05);
-  --shadow-lift: 0 18px 40px -24px rgba(26, 36, 27, 0.4);
-  --grain-opacity: 0.035;
+  --shadow-card: 0 2px 6px rgba(28, 35, 23, 0.06);
+  --shadow-lift: 0 18px 48px -30px rgba(28, 35, 23, 0.28);
+  --grain-opacity: 0.025;
 }
 
-/* ————————————————— Night canvas —————————————————
- * The site reads as one dark stage matched to the hero video: linen becomes
- * night linen, ink becomes warm light, canopy green splits into a readable
- * text green and a solid fill green. Blocks that were already dark (forest
- * bands, ochre bands, photo captions, the lightbox) opt back into the
- * linen-on-dark treatment through the restore rule below. */
-:root {
-  --color-paper: #0f1611;        /* night linen — primary canvas */
-  --color-paper-2: #141d16;      /* soft night — secondary surface */
-  --color-paper-3: #1a241d;      /* raised night — elevated card */
-  --color-paper-blur: rgba(15, 22, 17, 0.9);
-  --color-ink: #f2f0e7;          /* primary text on night (15:1) */
-  --color-ink-2: #c9cfc7;        /* body text on night (11:1) */
-  --color-muted: #a6afa5;        /* labels and metadata */
-  --color-dim: #8b958a;          /* tertiary metadata */
-  --color-rule: rgba(247, 245, 238, 0.16); /* hairline borders */
-  --color-accent: #8fbf94;       /* canopy green, lifted for type on night */
-  --color-accent-hover: #a9d0ad;
-  --color-accent-fill: #2f5a37;  /* canopy green as a solid fill */
-  --color-accent-fill-hover: #274c2f;
-  --color-accent-soft: rgba(143, 191, 148, 0.12);
-  --color-accent-line: rgba(143, 191, 148, 0.38);
-  --color-accent-ring: rgba(143, 191, 148, 0.28);
-  --color-focus: #d18b5f;        /* terracotta focus ring on night */
-  --color-error: oklch(72% 0.14 25);
-  --color-backdrop: rgba(5, 9, 6, 0.72);
-  --color-scrim-strong: rgba(5, 9, 6, 0.82);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.45);
-  --shadow-lift: 0 18px 40px -24px rgba(0, 0, 0, 0.75);
-}
-
-/* restore — dark bands and photo captions keep type on linen */
+/* Dark forest sections use paper text and light rules. */
 .on-forest,
-.bg-forest,
-.bg-ochre,
-.bg-ochre-deep,
-.bg-backdrop,
-.photo-frame {
+.bg-forest {
   --color-paper: #f7f5ee;
   --color-paper-soft: rgba(247, 245, 238, 0.8);
-  --color-ink: #1a241b;
-  --color-ink-2: #4a554b;
-  --color-muted: #4a554b;
-  --color-dim: #4a554b;
-  --color-rule: rgba(26, 36, 27, 0.12);
+  --color-ink: #f7f5ee;
+  --color-ink-2: #e3e5d9;
+  --color-muted: #d1d6c9;
+  --color-dim: #b5bdac;
+  --color-rule: rgba(247, 245, 238, 0.22);
 }
 
-/* dark inverted bands carry their own focus colour */
 .on-forest {
   --color-focus: #f7f5ee;
-  --color-rule: rgba(247, 245, 238, 0.18);
-  --color-muted: #b9c2b8;
-  --color-dim: #8f998e;
 }

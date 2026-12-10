@@ -2,69 +2,92 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BRAND_COPY } from '@/lib/content';
 import { Reveal } from '@/components/shared/Reveal';
+import { PageHero } from '@/components/layout/PageHero';
 
 export const metadata: Metadata = {
   title: 'Stories from the Farm',
   description:
-    'Stories and learning notes from The Farm School: real-world questions, projects, people, places and ideas from a living classroom.',
+    'Project stories, learner creations, community perspectives and updates from The Farm School living classroom.',
   alternates: { canonical: 'https://thefarmschool.co.in/stories' },
 };
 
 const STORY_THEMES = [
-  'Questions children explore through soil, seeds and growing food',
-  'What farmers, artisans, beekeepers and bakers can teach through their work',
-  'Experiments, making and projects inspired by the world around us',
-  'Learning about food, animals, nature and community through experience',
+  {
+    title: 'Soil and growing',
+    image: '/assets/curated/farming.jpg',
+    alt: 'A wheat field with two people in the distance',
+  },
+  {
+    title: 'Food and the harvest',
+    image: '/assets/curated/field-hands.jpg',
+    alt: 'Fresh vegetables arranged in baskets',
+  },
+  {
+    title: 'Animals and rural life',
+    image: '/assets/curated/dairy.jpg',
+    alt: 'Close view of a cow at a farm',
+  },
+  {
+    title: 'Making with our hands',
+    image: '/assets/curated/pottery.jpg',
+    alt: 'Handmade ceramic vessels on a shelf',
+  },
 ];
 
 export default function StoriesPage() {
   return (
     <>
-      <header className="container pt-[calc(var(--nav-h)+56px)] pb-12">
-        <Reveal className="max-w-4xl">
-          <p className="eyebrow">{BRAND_COPY.realWorldLine}</p>
-          <h1 className="hero-title mt-4 text-[clamp(2.75rem,5.4vw,4.75rem)]">
-            Stories from a living classroom
-          </h1>
-          <p className="lead mt-6 max-w-[62ch]">
-            Learning is something children live. This is where project stories, learner creations,
-            community perspectives and updates can be shared as the archive grows.
+      <PageHero
+        eyebrow="Stories and learning notes"
+        title="Learning is something we live."
+        description="A place for project stories, learner creations, community perspectives and updates from a living classroom."
+        image="/assets/curated/pottery.jpg"
+        imageAlt="Handmade ceramic vessels on a shelf"
+        action={{ href: '/programs', label: 'Explore the curriculum' }}
+      />
+
+      <section className="container stories-section" aria-labelledby="story-themes">
+        <Reveal className="stories-heading">
+          <h2 id="story-themes" className="section-title">
+            Questions worth following.
+          </h2>
+          <p className="mt-4 max-w-[52ch] text-ink-2 leading-relaxed">
+            Stories can follow the people, places, projects and ideas that connect learning with
+            everyday life.
           </p>
         </Reveal>
-      </header>
 
-      <section className="bg-paper-2 text-ink py-section" aria-labelledby="story-themes">
-        <div className="container">
-          <Reveal className="max-w-prose mb-8">
-            <p className="eyebrow">Learning through life</p>
-            <h2 id="story-themes" className="section-title mt-3">
-              What a Farm School story can follow
-            </h2>
-          </Reveal>
-          <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 list-none p-0 m-0">
-            {STORY_THEMES.map((theme, i) => (
-              <Reveal key={theme} delay={(i % 2) * 55} as="li" className="card p-6 flex gap-4">
-                <span className="figure text-accent">{String(i + 1).padStart(2, '0')}</span>
-                <span className="text-ink-2 leading-relaxed">{theme}</span>
-              </Reveal>
-            ))}
-          </ul>
-          <p className="field-hint mt-6 max-w-prose">
-            Stories and photographs will be published when verified and appropriately approved.
-          </p>
+        <div className="stories-mosaic">
+          {STORY_THEMES.map((story, i) => (
+            <Reveal
+              key={story.title}
+              as="figure"
+              className={`story-tile story-tile-${i + 1}`}
+              delay={(i % 2) * 55}
+            >
+              <img src={story.image} alt={story.alt} loading="lazy" decoding="async" />
+              <figcaption>{story.title}</figcaption>
+            </Reveal>
+          ))}
         </div>
+        <p className="stories-note">
+          The photos shown are illustrative. Project stories, learner creations and Farm School
+          photographs will be added when verified and approved for publication.
+        </p>
       </section>
 
-      <section className="container py-section-s">
-        <Reveal className="flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-prose">
-            <p className="eyebrow">Keep exploring</p>
-            <h2 className="section-title mt-3">Follow a question into the curriculum</h2>
-          </div>
-          <Link href="/programs" className="btn btn-primary">
-            Explore the curriculum
-          </Link>
-        </Reveal>
+      <section className="stories-close">
+        <div className="container stories-close-inner">
+          <Reveal>
+            <p className="eyebrow">{BRAND_COPY.realWorldLine}</p>
+            <h2 className="section-title mt-3">{BRAND_COPY.closing}</h2>
+          </Reveal>
+          <Reveal delay={90}>
+            <Link href="/contact" className="btn btn-primary">
+              Share an enquiry
+            </Link>
+          </Reveal>
+        </div>
       </section>
     </>
   );

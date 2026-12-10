@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { FARM_VISIT_OPTIONS, SITE } from '@/lib/content';
 import { Reveal } from '@/components/shared/Reveal';
+import { PageHero } from '@/components/layout/PageHero';
 
 export const metadata: Metadata = {
   title: 'Visit the Farm',
@@ -13,66 +14,63 @@ export const metadata: Metadata = {
 export default function CampusPage() {
   return (
     <>
-      <header className="container pt-[calc(var(--nav-h)+56px)] pb-12">
-        <Reveal className="max-w-4xl">
-          <p className="eyebrow">A living classroom rooted in a farm</p>
-          <h1 className="hero-title mt-4 text-[clamp(2.75rem,5.4vw,4.75rem)]">
-            Come to The Farm School
-          </h1>
-          <p className="lead mt-6 max-w-[62ch]">
-            Visit our rural living classroom and explore learning through nature, food, animals,
-            farming, artisans, communities and real-world experiences.
-          </p>
-          <p className="mt-4 text-ink-2">
-            Find us at {SITE.address.line1}, {SITE.address.line2}.
-          </p>
-          <Link href="/contact?interest=Farm%20Visit" className="btn btn-primary btn-lg mt-7">
-            Plan your farm visit
-          </Link>
-        </Reveal>
-      </header>
+      <PageHero
+        eyebrow="Visit the farm"
+        title="Come to the farm."
+        description="Explore learning through nature, food, animals, farming, artisans, communities and real-world experiences."
+        image="/assets/curated/dairy.jpg"
+        imageAlt="Close view of a cow at a farm"
+        action={{ href: '/contact?interest=Farm%20Visit', label: 'Plan your farm visit' }}
+      />
 
-      <section className="bg-paper-2 text-ink py-section" aria-labelledby="visit-options">
-        <div className="container">
-          <Reveal className="max-w-prose mb-10">
-            <p className="eyebrow">Experiences at the farm</p>
-            <h2 id="visit-options" className="section-title mt-3">
-              Choose how you’d like to learn with us
-            </h2>
-          </Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-            {FARM_VISIT_OPTIONS.map((item, i) => (
-              <Reveal key={item.title} delay={(i % 3) * 55} as="article" className="card p-6">
-                <span className="figure text-accent">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="title-sm mt-4">{item.title}</h3>
-                <p className="text-sm text-ink-2 mt-3 leading-relaxed">{item.body}</p>
-              </Reveal>
-            ))}
-          </div>
+      <section className="container visit-options" aria-labelledby="visit-options-title">
+        <Reveal className="visit-options-heading">
+          <h2 id="visit-options-title" className="section-title">
+            Choose an experience for your group.
+          </h2>
+          <p className="mt-4 max-w-[48ch] text-ink-2 leading-relaxed">
+            Dates, availability, arrangements and pricing are confirmed directly with the team.
+          </p>
+        </Reveal>
+
+        <div className="visit-options-list">
+          {FARM_VISIT_OPTIONS.map((item, i) => (
+            <Reveal key={item.title} as="article" className="visit-option" delay={(i % 2) * 35}>
+              <span className="visit-option-index">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </div>
+              <Link
+                href={`/contact?interest=Farm%20Visit&topic=${encodeURIComponent(item.title)}`}
+                className="visit-option-link"
+                aria-label={`Ask about ${item.title}`}
+              >
+                ↗
+              </Link>
+            </Reveal>
+          ))}
         </div>
       </section>
 
-      <section className="container py-section-s" aria-labelledby="visit-enquiry">
-        <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-          <div className="lg:col-span-8">
-            <p className="eyebrow">Dates, group size and details</p>
-            <h2 id="visit-enquiry" className="section-title mt-3">
-              Tell us what you have in mind
-            </h2>
-            <p className="lead mt-4">
-              Share your preferred date, group size and experience. The team will confirm current
-              availability, arrangements and any applicable pricing.
+      <section className="visit-location-band">
+        <div className="container visit-location-inner">
+          <Reveal>
+            <p className="eyebrow">Find the farm</p>
+            <h2 className="section-title mt-3">{SITE.address.line1}</h2>
+            <p className="mt-3 text-paper-soft">
+              {SITE.address.line2}. {SITE.address.route}.
             </p>
-          </div>
-          <div className="lg:col-span-4 flex flex-wrap gap-3 lg:justify-end">
-            <Link href="/contact?interest=Farm%20Visit" className="btn btn-primary btn-lg">
-              Enquire or book
-            </Link>
-            <a href={SITE.mapsUrl} target="_blank" rel="noreferrer" className="btn btn-secondary btn-lg">
+          </Reveal>
+          <Reveal delay={90} className="visit-location-actions">
+            <a href={SITE.mapsUrl} target="_blank" rel="noreferrer" className="btn btn-invert">
               Open directions
             </a>
-          </div>
-        </Reveal>
+            <Link href="/contact?interest=Farm%20Visit" className="btn btn-outline-light">
+              Enquire about a visit
+            </Link>
+          </Reveal>
+        </div>
       </section>
     </>
   );

@@ -1,6 +1,4 @@
-// The Farm School — hero copy block: blurred intro label, typewriter line and
-// action pills. Structure follows the Mainframe hero spec; every word and
-// destination comes from the client brief and lib/content.
+// The Farm School hero copy and primary visitor actions.
 'use client';
 
 import Link from 'next/link';
@@ -14,6 +12,12 @@ function useTypewriter(text: string, speed = 38, startDelay = 600) {
   useEffect(() => {
     setDisplayed('');
     setDone(false);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setDisplayed(text);
+      setDone(true);
+      return;
+    }
+
     let i = 0;
     let interval: ReturnType<typeof setInterval> | undefined;
     const timeout = setTimeout(() => {
@@ -48,6 +52,10 @@ export function HeroContent() {
   const [pillsIn, setPillsIn] = useState(false);
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setPillsIn(true);
+      return;
+    }
     const t = setTimeout(() => setPillsIn(true), 400);
     return () => clearTimeout(t);
   }, []);

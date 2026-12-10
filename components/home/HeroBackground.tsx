@@ -77,6 +77,7 @@ export function HeroBackground() {
         className="w-full h-full object-cover"
         style={{ objectPosition: '70% center' }}
         src={VIDEO_SRC}
+        poster="/assets/hero/home-hero.jpg"
         muted
         playsInline
         preload="auto"

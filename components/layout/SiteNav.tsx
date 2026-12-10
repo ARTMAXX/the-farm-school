@@ -1,172 +1,138 @@
-// The Farm School — persistent navigation in the Mainframe hero style:
-// wordmark + asterisk left, comma-separated links centre, underlined CTA
-// right, animated hamburger and full-screen overlay below md.
-// Transparent white over the hero, linen + blur once the page moves.
 'use client';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
-import { SITE } from '@/lib/content';
+import { useEffect, useRef, useState } from 'react';
+import { NAV } from '@/lib/content';
 import { Crest } from '@/components/ui/Crest';
 
-/** Short display labels for the centre cluster (full labels live on the pages). */
-const CENTER_NAV: { href: string; label: string }[] = [
-  { href: '/programs', label: 'Our Curriculum' },
-  { href: '/farm-club', label: 'Farm Club' },
-  { href: '/campus', label: 'Visit the Farm' },
-  { href: '/collaborate', label: 'Collaborate' },
-  { href: '/about', label: 'Our Story' },
-  { href: '/stories', label: 'Stories' },
-  { href: '/contact', label: 'Contact' },
-];
+const LINKS = NAV.filter((item) => item.href !== '/');
 
 export function SiteNav() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false);
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
   }, [menuOpen]);
 
   useEffect(() => setMenuOpen(false), [pathname]);
 
-  const tone = scrolled ? 'text-ink' : 'text-white';
-
   return (
     <>
-      <header
-        className={`fixed top-0 inset-x-0 z-20 transition-colors duration-300 ${
-          scrolled ? 'bg-paper border-b border-rule' : 'bg-transparent'
-        }`}
-      >
-        <nav className="flex items-center justify-between px-5 sm:px-8 py-4 sm:py-5">
-          {/* Logo */}
+      <header className="fixed inset-x-0 top-3 z-[300] px-3 sm:px-5">
+        <nav
+          aria-label="Main navigation"
+          className="mx-auto flex h-[68px] max-w-[1360px] items-center justify-between gap-5 rounded-full border border-rule bg-paper-blur px-4 shadow-lift backdrop-blur-md sm:px-6"
+        >
           <Link
             href="/"
-            aria-label="The Farm School — home"
-            className={`flex items-baseline gap-3 shrink-0 ${tone} transition-colors duration-300`}
+            aria-label="The Farm School home"
+            className="flex shrink-0 items-center gap-2.5 text-ink"
           >
-            <Crest size={26} className="shrink-0 opacity-90" />
-            <span
-              className="font-display text-[24px] sm:text-[30px] leading-none tracking-tight"
-              style={{ letterSpacing: '-0.01em' }}
-            >
+            <Crest size={24} className="text-accent" />
+            <span className="font-display text-[19px] font-semibold tracking-tight sm:text-[22px]">
               The Farm School
-            </span>
-            <span
-              aria-hidden="true"
-              className="hidden sm:inline select-none text-[25px] sm:text-[30px] leading-none"
-              style={{ letterSpacing: '-0.02em' }}
-            >
-              ✳︎
             </span>
           </Link>
 
-          {/* Desktop links */}
-          <div
-            className={`hidden xl:flex items-baseline ${tone} transition-colors duration-300`}
-          >
-            {CENTER_NAV.map((item, i) => (
-              <span key={item.href} className="flex items-baseline">
-                <Link
-                  href={item.href}
-                  className="text-sm 2xl:text-base hover:opacity-60 transition-opacity whitespace-nowrap"
-                >
-                  {item.label}
-                </Link>
-                {i < CENTER_NAV.length - 1 && (
-                  <span className="text-sm 2xl:text-base select-none">
-                    {',\u00A0'}
-                  </span>
-                )}
-              </span>
+          <div className="hidden items-center gap-3 lg:flex xl:gap-5">
+            {LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={pathname === item.href ? 'page' : undefined}
+                className="nav-link whitespace-nowrap text-[12px] xl:text-[13px]"
+              >
+                {item.label}
+              </Link>
             ))}
           </div>
 
-          {/* Desktop CTA */}
           <Link
             href="/contact"
-            className={`hidden xl:inline-block text-sm 2xl:text-base underline underline-offset-2 hover:opacity-60 transition-opacity ${tone} transition-colors duration-300 whitespace-nowrap`}
+            className="btn btn-primary hidden shrink-0 px-5 py-3 text-[13px] lg:inline-flex"
           >
-            Book an experience
+            Enquire
           </Link>
 
-          {/* Mobile hamburger */}
           <button
+            ref={menuButtonRef}
             type="button"
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((v) => !v)}
-            className="xl:hidden flex flex-col gap-[5px] p-1 -mr-1"
+            aria-controls="mobile-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
+            className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full text-ink transition-colors duration-300 hover:bg-accent-soft lg:hidden"
           >
-            <span
-              className={`w-6 h-[2px] bg-white transition-all duration-300 ${
-                scrolled && !menuOpen ? 'bg-ink' : 'bg-white'
-              } ${menuOpen ? 'translate-y-[7px] rotate-45' : ''}`}
-            />
-            <span
-              className={`w-6 h-[2px] bg-white transition-all duration-300 ${
-                scrolled && !menuOpen ? 'bg-ink' : 'bg-white'
-              } ${menuOpen ? 'opacity-0' : 'opacity-100'}`}
-            />
-            <span
-              className={`w-6 h-[2px] bg-white transition-all duration-300 ${
-                scrolled && !menuOpen ? 'bg-ink' : 'bg-white'
-              } ${menuOpen ? '-translate-y-[7px] -rotate-45' : ''}`}
-            />
+            <span className="sr-only">{menuOpen ? 'Close menu' : 'Open menu'}</span>
+            <span className="relative block h-4 w-5">
+              <span
+                className={`absolute left-0 top-0 h-[1.5px] w-5 bg-current transition-transform duration-300 ${
+                  menuOpen ? 'translate-y-[7px] rotate-45' : ''
+                }`}
+              />
+              <span
+                className={`absolute left-0 top-[7px] h-[1.5px] w-5 bg-current transition-opacity duration-200 ${
+                  menuOpen ? 'opacity-0' : 'opacity-100'
+                }`}
+              />
+              <span
+                className={`absolute left-0 top-[14px] h-[1.5px] w-5 bg-current transition-transform duration-300 ${
+                  menuOpen ? '-translate-y-[7px] -rotate-45' : ''
+                }`}
+              />
+            </span>
           </button>
         </nav>
       </header>
 
-      {/* Mobile overlay */}
       <div
-        className={`fixed inset-0 z-[19] xl:hidden bg-black/90 backdrop-blur-md flex flex-col justify-center px-8 gap-5 sm:gap-6 transition-opacity duration-300 ${
-          menuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
-        }`}
+        id="mobile-navigation"
         aria-hidden={!menuOpen}
+        className={`fixed inset-0 z-[299] flex flex-col justify-center bg-paper px-7 transition-[opacity,visibility] duration-300 lg:hidden sm:px-12 ${
+          menuOpen ? 'visible opacity-100' : 'invisible opacity-0'
+        }`}
       >
-        {CENTER_NAV.map((item, i) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            tabIndex={menuOpen ? 0 : -1}
-            onClick={() => setMenuOpen(false)}
-            className="text-white text-[32px] font-medium hover:opacity-60 transition-opacity"
-            style={{
-              transition: 'opacity 0.3s ease',
-              transitionDelay: menuOpen ? `${i * 40}ms` : '0ms',
-            }}
-          >
-            {item.label}
-          </Link>
-        ))}
+        <p className="mb-8 font-mono text-xs uppercase tracking-[0.16em] text-muted">
+          The Farm School
+        </p>
+        <div className="flex flex-col items-start gap-4">
+          {LINKS.map((item, index) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              tabIndex={menuOpen ? 0 : -1}
+              aria-current={pathname === item.href ? 'page' : undefined}
+              onClick={() => setMenuOpen(false)}
+              className="font-display text-[clamp(2rem,7vw,3rem)] leading-[1.05] tracking-tight text-ink transition-[opacity,transform] duration-300 hover:text-accent"
+              style={{
+                opacity: menuOpen ? 1 : 0,
+                transform: menuOpen ? 'translateY(0)' : 'translateY(12px)',
+                transitionDelay: menuOpen ? `${index * 35}ms` : '0ms',
+              }}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
         <Link
           href="/contact"
           tabIndex={menuOpen ? 0 : -1}
           onClick={() => setMenuOpen(false)}
-          className="text-white text-[28px] sm:text-[32px] font-medium underline underline-offset-4 self-start hover:opacity-60 transition-opacity"
+          className="btn btn-primary mt-9 w-fit"
         >
-          Book an experience
+          Enquire
         </Link>
-        <a
-          href={`mailto:${SITE.email}`}
-          tabIndex={menuOpen ? 0 : -1}
-          className="text-white/60 text-sm mt-4 underline underline-offset-2 self-start"
-        >
-          {SITE.email}
-        </a>
       </div>
     </>
   );

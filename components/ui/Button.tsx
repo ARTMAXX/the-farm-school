@@ -1,4 +1,4 @@
-// The Farm School — button primitives for the Nature Distilled system.
+// The Farm School button primitives for the field-notebook system.
 // One primary style per page (Floor): green fill for the single main action,
 // outlined for everything secondary, ochre for celebratory moments.
 'use client';

@@ -14,12 +14,17 @@ const INTERESTS = [
 export function ContactEnquiryForm() {
   const [sendLink, setSendLink] = useState('');
   const [interest, setInterest] = useState('');
+  const [topic, setTopic] = useState('');
 
   useEffect(() => {
-    const requested = new URLSearchParams(window.location.search).get('interest');
-    if (!requested) return;
-    const normalized = requested === 'Farm Club' ? 'Farm Club / Sunday School' : requested;
-    if (INTERESTS.includes(normalized)) setInterest(normalized);
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get('interest');
+    const requestedTopic = params.get('topic');
+    if (requested) {
+      const normalized = requested === 'Farm Club' ? 'Farm Club / Sunday School' : requested;
+      if (INTERESTS.includes(normalized)) setInterest(normalized);
+    }
+    if (requestedTopic) setTopic(requestedTopic);
   }, []);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -30,6 +35,7 @@ export function ContactEnquiryForm() {
       ['Phone / WhatsApp', 'phone'],
       ['Email', 'email'],
       ['Interested in', 'interest'],
+      ['Experience', 'topic'],
       ['Participant age group', 'ageGroup'],
       ['Number of participants', 'participants'],
       ['Preferred date', 'date'],
@@ -95,6 +101,12 @@ export function ContactEnquiryForm() {
               <option value="" disabled>Select an enquiry type</option>
               {INTERESTS.map((interest) => <option key={interest}>{interest}</option>)}
             </select>
+            {topic && (
+              <>
+                <input type="hidden" name="topic" value={topic} />
+                <p className="field-hint">Experience: {topic}</p>
+              </>
+            )}
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="field">

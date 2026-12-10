@@ -9,7 +9,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Nature Distilled — every value resolves to a token declared in app/tokens.css
+        // Field Notebook palette values resolve to app/tokens.css.
         paper: 'var(--color-paper)',
         'paper-2': 'var(--color-paper-2)',
         'paper-3': 'var(--color-paper-3)',

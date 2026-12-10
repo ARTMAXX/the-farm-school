@@ -1,0 +1,152 @@
+@media (max-width: 767px) {
+  .not-found-section {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+  }
+
+  .not-found-mark span {
+    font-size: 5rem;
+  }
+
+  .page-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xl);
+    padding-top: calc(var(--nav-h) + 48px);
+    padding-bottom: var(--section-gap-s);
+  }
+
+  .page-title {
+    font-size: clamp(2.85rem, 11vw, 4.25rem);
+  }
+
+  .page-hero-image {
+    aspect-ratio: 1.18;
+  }
+
+  .pathway-side-link {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pathway-side-image {
+    aspect-ratio: 1.7;
+  }
+
+  .development-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .club-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .club-feature-image img {
+    min-height: 0;
+    aspect-ratio: 1.25;
+  }
+
+  .experience-band-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .curriculum-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .curriculum-close-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sunday-sequence,
+  .membership-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .journey-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .farm-club-close-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .visit-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .visit-options-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .visit-location-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .collaborate-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .collaboration-close-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .about-belief-inner,
+  .development-section,
+  .about-partners {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-partners-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-close-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .stories-mosaic {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .story-tile-1,
+  .story-tile-2,
+  .story-tile-3,
+  .story-tile-4 {
+    grid-column: 1;
+    margin-top: 0;
+  }
+
+  .story-tile img,
+  .story-tile-2 img,
+  .story-tile-3 img {
+    aspect-ratio: 1.2;
+  }
+
+  .stories-close-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .events-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .event-options-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .events-school-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .contact-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

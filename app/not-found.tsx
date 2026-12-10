@@ -1,44 +1,24 @@
-// The Farm School — 404.
 import Link from 'next/link';
-import { BotanicalRule, Crest } from '@/components/ui/Crest';
-import { ButtonLink } from '@/components/ui/Button';
-import { VisitButton } from '@/components/ui/VisitButton';
+import { Crest } from '@/components/ui/Crest';
 
 export default function NotFound() {
   return (
-    <section className="container pt-[calc(var(--nav-h)+96px)] pb-section">
-      <div className="max-w-prose">
-        <Crest size={44} className="text-accent" />
-        <h1 className="hero-title text-[clamp(2.75rem,5.4vw,4.5rem)] mt-6">
-          This path leads nowhere
-        </h1>
-        <p className="label mt-4">Error 404</p>
-        <p className="lead mt-6">
-          The page you were looking for has moved with the seasons, or was never planted. The
-          homepage, the programmes and the picnic dates are all one click away.
+    <section className="container not-found-section">
+      <div className="not-found-mark">
+        <Crest size={48} className="text-accent" />
+        <span>404</span>
+      </div>
+      <div className="not-found-copy">
+        <p className="eyebrow">Page not found</p>
+        <h1 className="page-title mt-3">This path ends here.</h1>
+        <p className="mt-5 max-w-[48ch] text-ink-2 leading-relaxed">
+          The link may have changed. Explore the living curriculum, plan a visit, or contact the
+          Farm School team.
         </p>
-
-        <BotanicalRule className="text-accent mt-9" />
-
-        <div className="flex flex-wrap gap-3 mt-9">
-          <ButtonLink href="/" variant="primary" size="lg">
-            Back to the homepage
-          </ButtonLink>
-          <ButtonLink href="/programs" variant="secondary" size="lg">
-            See the programmes
-          </ButtonLink>
-          <VisitButton variant="secondary" size="lg" topic="Campus visit">
-            Book a visit
-          </VisitButton>
+        <div className="mt-7 flex flex-wrap gap-3">
+          <Link href="/programs" className="btn btn-primary">Explore curriculum</Link>
+          <Link href="/contact" className="btn btn-secondary">Contact the Farm School</Link>
         </div>
-
-        <p className="text-sm text-ink-2 mt-9">
-          Or reach us directly on{' '}
-          <Link href="/contact" className="text-link">
-            the admissions page
-          </Link>
-          .
-        </p>
       </div>
     </section>
   );
