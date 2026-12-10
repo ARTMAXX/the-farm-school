@@ -22,16 +22,12 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <HeroBackground />
-      <section className="relative z-[1] min-h-[100svh] flex flex-col justify-end md:justify-center overflow-hidden pb-10 md:pb-0 px-5 sm:px-8 md:px-10">
+      <section className="relative isolate z-[1] min-h-[100dvh] flex flex-col justify-end md:justify-center overflow-hidden pb-10 md:pb-0 px-5 sm:px-8 md:px-10">
+        <HeroBackground />
         <HeroContent />
-        <div className="mt-7 flex items-center gap-3 text-white/70" aria-hidden="true">
-          <span className="block w-px h-10 bg-white/40" />
-          <span className="label text-white/70">Scroll to explore</span>
-        </div>
       </section>
 
-      <div className="relative z-10 bg-[rgba(15,22,17,0.9)] text-paper">
+      <div className="relative z-10 bg-paper text-paper">
         {/* Learning philosophy */}
         <section className="container py-section-s" aria-labelledby="belief-title">
           <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-end">
@@ -43,9 +39,9 @@ export default function HomePage() {
             </div>
             <div className="lg:col-span-7">
               <p className="lead">
-                At The Farm School, children and people learn best when they experience things
-                first-hand. Through real-life projects, by observing, questioning, experimenting,
-                making and creating—and by understanding how the world around them works.
+                At The Farm School, children and people learn best through first-hand experience.
+                They learn through real-life projects, observation, questions, experiments, making
+                and creating, and by exploring how the world around them works.
               </p>
               <p className="mt-5 text-ink-2">
                 {BRAND_COPY.peopleText}
@@ -66,7 +62,7 @@ export default function HomePage() {
                 Nurturing the whole child
               </h2>
               <p className="lead mt-4">
-                Our purpose is holistic development—not academic intelligence alone.
+                Our purpose is holistic development, not academic intelligence alone.
               </p>
             </Reveal>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -141,7 +137,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Upcoming experiences — no dates or prices are displayed until confirmed. */}
+        {/* Upcoming experiences. Dates and prices are confirmed by the team. */}
         <section className="container py-section-s" aria-labelledby="upcoming-title">
           <Reveal className="grid grid-cols-1 md:grid-cols-12 gap-6 items-end border-t border-rule pt-8">
             <div className="md:col-span-8">

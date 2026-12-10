@@ -1,6 +1,6 @@
-// The Farm School — fixed full-screen background video, scrubbed by horizontal
-// mouse movement. Seek-flooding is prevented by queueing: only one seek is in
-// flight, and the next target is applied once the current seek lands.
+// The Farm School hero video. It is contained within the hero instead of
+// remaining behind the lower homepage sections. Horizontal mouse movement
+// scrubs the video without flooding the media element with seeks.
 'use client';
 
 import { useCallback, useEffect, useRef } from 'react';
@@ -71,7 +71,7 @@ export function HeroBackground() {
   }, [seekToTarget]);
 
   return (
-    <div aria-hidden="true" className="fixed inset-0 z-0 pointer-events-none">
+    <div aria-hidden="true" className="absolute inset-0 z-0 pointer-events-none">
       <video
         ref={videoRef}
         className="w-full h-full object-cover"

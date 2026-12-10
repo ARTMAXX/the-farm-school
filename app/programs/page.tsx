@@ -23,7 +23,7 @@ export default function ProgramsPage() {
           <p className="lead mt-6 max-w-[62ch]">
             Every module begins with a real-world question and leads to an experience, an
             experiment, a project or something children create. These are interconnected learning
-            journeys—not isolated workshops.
+            journeys, not isolated workshops.
           </p>
           <p className="mt-4 max-w-[62ch] text-ink-2">
             Each module can become a short course, school collaboration, farm experience or

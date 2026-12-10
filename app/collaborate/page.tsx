@@ -21,7 +21,7 @@ export default function CollaboratePage() {
           </h1>
           <p className="lead mt-6 max-w-[62ch]">
             We bring our philosophy and programmes to schools, institutions, communities and
-            organisations. Learning can happen at the farm—and the approach can travel to you.
+            organisations. Learning can happen at the farm. The approach can travel to you.
           </p>
           <Link href="/contact?interest=School%20Collaboration" className="btn btn-primary btn-lg mt-7">
             Start a collaboration enquiry

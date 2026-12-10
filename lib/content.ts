@@ -133,7 +133,7 @@ export const DEVELOPMENT_AREAS = [
 export const CURRICULUM_MODULES = [
   {
     id: 'soil-to-life',
-    title: 'Soil to Life — The Living Earth',
+    title: 'Soil to Life: The Living Earth',
     topics: 'Soil science and vermicomposting; waste management and composting; seeds and germination; microgreens and growing food; hydroponics and biodomes.',
   },
   {
@@ -148,7 +148,7 @@ export const CURRICULUM_MODULES = [
   },
   {
     id: 'grain-to-plate',
-    title: 'Grain to Plate — The Food Journey',
+    title: 'Grain to Plate: The Food Journey',
     topics: 'Crop journeys and harvesting; grain to flour to bread; traditional baking; jaggery making; seasonal vegetable picking; decoding the thali.',
   },
   {

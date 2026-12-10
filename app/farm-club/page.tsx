@@ -5,7 +5,7 @@ import { FARM_CLUB } from '@/lib/content';
 import { Reveal } from '@/components/shared/Reveal';
 
 export const metadata: Metadata = {
-  title: 'Farm Club — Sunday School',
+  title: 'Farm Club: Sunday School',
   description:
     'A proposed Sunday learning community where children explore, make, think and build through hands-on projects, practitioners and a living curriculum.',
   alternates: { canonical: 'https://thefarmschool.co.in/farm-club' },

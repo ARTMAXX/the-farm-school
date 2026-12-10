@@ -35,8 +35,8 @@ export default function AboutPage() {
             <div className="lg:col-span-7">
               <p className="lead">
                 We believe children and people learn best when they experience things first-hand.
-                Learning grows through real-life projects—not just textbooks—and through observing,
-                questioning, experimenting, making and creating.
+                Learning grows through real-life projects, not just textbooks. It continues through
+                observation, questions, experiments, making and creating.
               </p>
               <p className="mt-5 text-ink-2">{BRAND_COPY.peopleText}</p>
               <p className="mt-5 font-display text-[clamp(1.35rem,2.4vw,2rem)] leading-snug">
@@ -54,7 +54,7 @@ export default function AboutPage() {
             Holistic development
           </h2>
           <p className="lead mt-4">
-            Our purpose is to nurture the whole child—not just academic intelligence.
+            Our purpose is to nurture the whole child, not just academic intelligence.
           </p>
         </Reveal>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">

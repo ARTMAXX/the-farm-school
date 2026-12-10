@@ -5,7 +5,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { BRAND_COPY, HERO, SITE } from '@/lib/content';
+import { BRAND_COPY, HERO } from '@/lib/content';
 
 function useTypewriter(text: string, speed = 38, startDelay = 600) {
   const [displayed, setDisplayed] = useState('');
@@ -43,58 +43,25 @@ const PILLS: { label: string; href: string }[] = [
   { label: 'Book Sunday School', href: '/farm-club' },
 ];
 
-function CopyIcon() {
-  return (
-    <svg
-      width="12"
-      height="12"
-      viewBox="0 0 12 12"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.2"
-      aria-hidden="true"
-    >
-      <rect x="3.5" y="3.5" width="7" height="7" rx="1" />
-      <path d="M8.5 3.5V2.5a1 1 0 0 0-1-1h-5a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h1" />
-    </svg>
-  );
-}
-
 export function HeroContent() {
   const { displayed, done } = useTypewriter(TYPEWRITER_TEXT);
   const [pillsIn, setPillsIn] = useState(false);
-  const [copied, setCopied] = useState(false);
+
   useEffect(() => {
     const t = setTimeout(() => setPillsIn(true), 400);
     return () => clearTimeout(t);
   }, []);
 
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(SITE.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
-    } catch {
-      /* clipboard unavailable — ignore */
-    }
-  };
-
   return (
     <div className="max-w-2xl relative z-10">
-      {/* 1 — blurred intro label */}
+      {/* Keep the brand line crisp and readable. */}
       <p
-        aria-hidden="true"
-        className="pointer-events-none select-none mb-5 sm:mb-6 text-white"
+        className="mb-4 text-white/90 text-xs sm:text-sm font-medium tracking-[0.12em]"
         style={{
-          fontSize: 'clamp(18px, 4vw, 26px)',
-          lineHeight: 1.3,
-          fontWeight: 400,
-          filter: 'blur(4px)',
+          lineHeight: 1.4,
         }}
       >
         {BRAND_COPY.manifesto}
-        <br />
-        {BRAND_COPY.realWorldLine}
       </p>
 
       {/* Brand line — client-provided copy */}
@@ -105,7 +72,7 @@ export function HeroContent() {
         {BRAND_COPY.supportingLine}
       </p>
 
-      {/* 2 — typewriter */}
+      {/* Intro copy */}
       <p
         className="text-white mb-5 sm:mb-6"
         style={{
@@ -125,7 +92,7 @@ export function HeroContent() {
         )}
       </p>
 
-      {/* 3 — action pills */}
+      {/* Primary actions */}
       <div
         className="flex flex-wrap gap-y-1"
         style={{
@@ -143,19 +110,12 @@ export function HeroContent() {
             {pill.label}
           </Link>
         ))}
-
-        <button
-          type="button"
-          onClick={copyEmail}
-          aria-label={`Copy email address ${SITE.email}`}
-          className="inline-flex items-center justify-center gap-2 sm:gap-3 text-white bg-transparent border border-white rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.3em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:bg-white hover:text-black transition-colors duration-200"
+        <Link
+          href="/contact"
+          className="inline-flex items-center justify-center text-white bg-transparent border border-white rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.3em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:bg-white hover:text-black transition-colors duration-200"
         >
-          <span>
-            Reach us: <span className="underline underline-offset-1">{SITE.email}</span>
-            {copied && <span className="ml-2 text-[11px] uppercase tracking-wide">copied</span>}
-          </span>
-          <CopyIcon />
-        </button>
+          Ask a question
+        </Link>
       </div>
     </div>
   );
