@@ -1,0 +1,7 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "the-farm-school",
+  "assets": {
+    "directory": "./out"
+  }
+}
