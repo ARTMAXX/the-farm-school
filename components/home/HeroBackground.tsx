@@ -42,6 +42,27 @@ export function HeroBackground() {
     };
     video.addEventListener('loadedmetadata', onLoaded);
 
+    // The clip is decorative and only needed once someone interacts, so it is
+    // kept off the critical path: the poster paints first, then the video is
+    // fetched in the background after the page has loaded.
+    let cancelled = false;
+    const requestVideo = () => {
+      if (cancelled) return;
+      if (video.preload !== 'auto') {
+        video.preload = 'auto';
+        video.load();
+      }
+    };
+    const onFirstPointer = () => requestVideo();
+
+    if (document.readyState === 'complete') {
+      requestVideo();
+    } else {
+      window.addEventListener('load', requestVideo, { once: true });
+    }
+    window.addEventListener('pointermove', onFirstPointer, { once: true, passive: true });
+    window.addEventListener('pointerdown', onFirstPointer, { once: true, passive: true });
+
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let removeMouse: (() => void) | undefined;
 
@@ -68,7 +89,11 @@ export function HeroBackground() {
     }
 
     return () => {
+      cancelled = true;
       video.removeEventListener('loadedmetadata', onLoaded);
+      window.removeEventListener('load', requestVideo);
+      window.removeEventListener('pointermove', onFirstPointer);
+      window.removeEventListener('pointerdown', onFirstPointer);
       removeMouse?.();
     };
   }, [seekToTarget]);
@@ -83,7 +108,7 @@ export function HeroBackground() {
         poster={POSTER_SRC}
         muted
         playsInline
-        preload="auto"
+        preload="none"
         onSeeked={handleSeeked}
       />
       {/* Scrim — keeps white type legible over any frame of the scrub. */}
