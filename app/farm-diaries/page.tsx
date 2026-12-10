@@ -1,12 +1,12 @@
-// The Farm School — retired route: /farm-diaries now lives at /campus.
+// The Farm School — old diary URL now points to Stories.
 import type { Metadata } from 'next';
 import { Redirect } from '@/components/layout/Redirect';
 
 export const metadata: Metadata = {
-  title: 'Campus & Farm Life',
-  alternates: { canonical: 'https://thefarmschool.co.in/campus' },
+  title: 'Stories from the Farm',
+  alternates: { canonical: 'https://thefarmschool.co.in/stories' },
 };
 
 export default function Page() {
-  return <Redirect to="/campus" label="Campus & Farm Life" />;
+  return <Redirect to="/stories" label="Stories from the Farm" />;
 }

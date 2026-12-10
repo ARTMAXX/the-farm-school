@@ -4,7 +4,7 @@
 
 export const SITE = {
   name: 'The Farm School',
-  tagline: 'A living classroom without walls',
+  tagline: 'The world is a classroom. And our curriculum is LIFE.',
   email: 'thefarmschoolddn@gmail.com',
   phoneDisplay: '+91 89793 49520',
   phoneDisplayAlt: '+91-8979349520',
@@ -20,7 +20,7 @@ export const SITE = {
   credits: 'Conceptualised, designed and curated by Phirki Edutainment.',
   venuePartner: 'Hosting Farm Partner: Masers Grandpaa.',
   metaDescription:
-    'The Farm School is an experiential, nature-based learning community on a rural farm campus near Dehradun: hands-on programmes, farm-to-table meals and community picnics for children and families.',
+    'The Farm School is a Forest School rooted in a farm. Children learn through nature, food, animals, farming, artisans, communities and real-world experiences.',
 } as const;
 
 export function wa(message: string): string {
@@ -34,32 +34,32 @@ export interface NavLink {
 
 export const NAV: NavLink[] = [
   { href: '/', label: 'Home' },
-  { href: '/about', label: 'Our Philosophy' },
-  { href: '/programs', label: 'Programs & Curriculum' },
-  { href: '/campus', label: 'Campus & Farm Life' },
-  { href: '/events', label: 'Events & Picnics' },
-  { href: '/admissions', label: 'Admissions' },
+  { href: '/programs', label: 'Our Curriculum' },
+  { href: '/farm-club', label: 'Farm Club' },
+  { href: '/campus', label: 'Visit the Farm' },
+  { href: '/collaborate', label: 'Collaborate' },
+  { href: '/about', label: 'Our Story' },
+  { href: '/stories', label: 'Stories' },
+  { href: '/contact', label: 'Contact' },
 ];
 
 export const FOOTER_COLUMNS: { title: string; links: NavLink[] }[] = [
   {
-    title: 'Programs',
+    title: 'Learn with us',
     links: [
-      { href: '/programs', label: 'Early Years (Seedlings)' },
-      { href: '/programs', label: 'Primary Explorers' },
-      { href: '/programs', label: 'Middle Years Stewards' },
-      { href: '/programs', label: 'Weekend & Seasonal Workshops' },
-      { href: '/events', label: 'Community Picnics' },
+      { href: '/programs', label: 'Our Curriculum' },
+      { href: '/farm-club', label: 'Farm Club / Sunday School' },
+      { href: '/campus', label: 'Visit the Farm' },
+      { href: '/collaborate', label: 'Collaborate' },
     ],
   },
   {
-    title: 'Quick links',
+    title: 'Discover',
     links: [
-      { href: '/about', label: 'Our Philosophy' },
-      { href: '/campus', label: 'Campus & Farm Life' },
-      { href: '/admissions', label: 'Admissions & Visits' },
-      { href: '/admissions#faq', label: 'Questions parents ask' },
-      { href: '/privacy', label: 'Privacy policy' },
+      { href: '/about', label: 'Our Story' },
+      { href: '/stories', label: 'Stories' },
+      { href: '/contact', label: 'Contact' },
+      { href: '/events', label: 'Experiences & Events' },
     ],
   },
 ];
@@ -74,15 +74,216 @@ export const LEGAL_LINKS: NavLink[] = [
 /* ————————————————————————————————————————— HOME ————————————————————————————————————————— */
 
 export const HERO = {
-  title: 'Where childhood grows wild, rooted & curious',
-  lede: 'An experiential, nature-based learning community on a working farm campus near Dehradun.',
+  title: 'The world is a classroom.',
+  lede: 'And our curriculum is LIFE. A Forest School rooted in a farm.',
+  description:
+    'We believe learning doesn’t need four walls. It happens in the fields, with animals, through soil, food, nature, people and everyday experiences.',
   image: '/assets/hero/home-hero.jpg',
   imageAlt: 'Children walking through the fields at The Farm School campus near Dehradun',
 };
 
 export const MANIFESTO = {
-  body: 'A worksheet can describe a seed. It cannot show a child what one does. Here the soil is the syllabus: real weather, real craft, real hunger, and questions that do not have an answer key.',
+  body: 'We don’t just teach subjects. We create experiences that connect learning with life.',
 };
+
+/** Source copy and facts below are taken from the client-provided website brief. */
+export const BRAND_COPY = {
+  supportingLine: 'And our curriculum is LIFE.',
+  positioning: 'A Forest School rooted in a farm.',
+  learningLine: 'Not just learning about life. Learning through life.',
+  manifesto: "WE DON'T FOLLOW A TEXTBOOK. WE FOLLOW LIFE.",
+  realWorldLine: 'Real People. Real Places. Real Projects.',
+  peopleText:
+    'A farmer teaches us about soil. A beekeeper introduces us to pollination. A baker helps us understand fermentation. An artisan teaches us how to create with our hands.',
+  closing:
+    'We are building a world where learning is not something children prepare for. Learning is something they live.',
+  shortDescription:
+    'The Farm School is a Forest School rooted in a farm. We take learning beyond textbooks and four walls through nature, farming, food, animals, artisans, real-life projects and everyday experiences. Our curriculum is life, and our purpose is the holistic development of curious, confident, compassionate and capable individuals.',
+  finalThought:
+    'The Farm School is not just a place children visit. It is a way of learning that can travel anywhere.',
+} as const;
+
+export const DEVELOPMENT_AREAS = [
+  {
+    title: 'Physical development',
+    body: 'Movement, motor skills, coordination and outdoor play.',
+  },
+  {
+    title: 'Cognitive development',
+    body: 'Critical thinking, curiosity, problem-solving and reasoning.',
+  },
+  {
+    title: 'Social development',
+    body: 'Teamwork, communication, collaboration and community participation.',
+  },
+  {
+    title: 'Emotional development',
+    body: 'Empathy, confidence, patience and emotional awareness.',
+  },
+  {
+    title: 'Creative development',
+    body: 'Imagination, design, making and artistic expression.',
+  },
+  {
+    title: 'Environmental awareness',
+    body: 'Ecological understanding, sustainability and respect for nature.',
+  },
+] as const;
+
+export const CURRICULUM_MODULES = [
+  {
+    id: 'soil-to-life',
+    title: 'Soil to Life — The Living Earth',
+    topics: 'Soil science and vermicomposting; waste management and composting; seeds and germination; microgreens and growing food; hydroponics and biodomes.',
+  },
+  {
+    id: 'bees-biodiversity',
+    title: 'The World of Bees & Biodiversity',
+    topics: 'Pollination and beekeeping; honey harvesting; insects, bugs and butterflies; birdwatching and bird feeders; wildlife and biodiversity.',
+  },
+  {
+    id: 'milk-microbes',
+    title: 'Milk, Microbes & Fermentation',
+    topics: 'The journey of milk; milk to paneer, cheese and ghee; gut microbiome and good bacteria; fermentation and sourdough; probiotics and food science.',
+  },
+  {
+    id: 'grain-to-plate',
+    title: 'Grain to Plate — The Food Journey',
+    topics: 'Crop journeys and harvesting; grain to flour to bread; traditional baking; jaggery making; seasonal vegetable picking; decoding the thali.',
+  },
+  {
+    id: 'build-make-create',
+    title: 'Build, Make & Create',
+    topics: 'Mud architecture and mud houses; pottery and clay modelling; carpentry and mechanics; engineering with natural materials; design and making; coding and problem-solving projects.',
+  },
+  {
+    id: 'animal-care',
+    title: 'Animal Care & Rural Life',
+    topics: 'Animal behaviour and care; cows and farm animals; animal nutrition and veterinary care; nomadic herds; farmers and rural communities.',
+  },
+  {
+    id: 'body-health',
+    title: 'Body, Health & Wellbeing',
+    topics: 'Gut health and nutrition; naturopathy; natural ingredients and skincare; food awareness and mindful eating; hygiene and everyday health.',
+  },
+  {
+    id: 'life-skills',
+    title: 'Life Skills & Entrepreneurship',
+    topics: 'Sustainable product creation; kidspreneurs and farmers’ markets; financial literacy; communication and storytelling; community projects and collaboration.',
+  },
+] as const;
+
+export const LEARNING_PATHWAYS = [
+  {
+    id: 'come-to-farm',
+    title: 'Come to The Farm School',
+    body: 'Visit our rural living classroom for private farm tours, school field trips, community picnics, birthday celebrations, short courses, workshops and seasonal experiences.',
+    cta: 'Plan Your Farm Visit',
+    href: '/campus',
+  },
+  {
+    id: 'farm-school-goes-places',
+    title: 'Farm School Goes Places',
+    body: 'We bring our philosophy and programmes to schools, institutions, communities and organisations.',
+    cta: 'Bring Farm School to Your School',
+    href: '/collaborate',
+  },
+  {
+    id: 'sunday-school',
+    title: 'Sunday School',
+    body: 'A city-facing, regular programme where children and families can join hands-on learning sessions, short courses and creative workshops.',
+    cta: 'Explore Sunday School',
+    href: '/farm-club',
+  },
+] as const;
+
+export const COLLABORATION_OFFERINGS = [
+  'Farm Lab in Schools',
+  'Weekly Farm Club at schools',
+  'Experiential curriculum design',
+  'Expert and practitioner sessions',
+  'Teacher training',
+  'Field trips to the farm',
+  'Corporate family learning',
+] as const;
+
+export const FARM_VISIT_OPTIONS = [
+  {
+    title: 'Private farm tours',
+    body: 'Visit the farm as a group and explore learning through place, people and everyday experiences.',
+  },
+  {
+    title: 'School field trips',
+    body: 'Bring a class to connect classroom questions with real-world experiences.',
+  },
+  {
+    title: 'Community picnics',
+    body: 'Gather with family and community for a shared day of learning and participation.',
+  },
+  {
+    title: 'Birthday celebrations',
+    body: 'Celebrate together in a farm setting with hands-on experiences.',
+  },
+  {
+    title: 'Short courses & workshops',
+    body: 'Explore a topic through an experience, experiment, project or something participants create.',
+  },
+  {
+    title: 'Seasonal experiences',
+    body: 'Discover themes connected to nature, food, farming, animals, making and the changing seasons.',
+  },
+] as const;
+
+export const FARM_CLUB = {
+  positioning: 'One Sunday. One Living Classroom. A Lifetime of Learning.',
+  description:
+    'Farm Club is a regular Sunday learning community where children become explorers, makers, thinkers and problem-solvers. Instead of one-time visits, children join a continuing, hands-on learning journey.',
+  joinSteps: [
+    'Register',
+    'Choose a membership plan',
+    'Join the Sunday sessions',
+    'Explore a new theme or continue a project',
+    'Learn from practitioners',
+    'Build a personal project and learning portfolio',
+  ],
+  sunday: [
+    { title: 'Welcome & Circle Time', body: 'Connect, share, observe and introduce the day’s big question.' },
+    { title: 'Farm Exploration', body: 'Nature walks, animal interactions, farm observations and seasonal discoveries.' },
+    { title: 'The Living Lab', body: 'Hands-on experiments, making, growing, building or investigating.' },
+    { title: 'Meet the Practitioner', body: 'Learn from farmers, artisans, doctors, beekeepers, bakers and other experts.' },
+    { title: 'Real-Life Project', body: 'Apply the learning by creating, solving or building something.' },
+    { title: 'Community Meal & Food Meditation', body: 'Understand food, share a meal and practise gratitude.' },
+    { title: 'Reflection & Sharing', body: 'What did we discover? What questions do we have? What will we explore next?' },
+  ],
+  plans: [
+    { title: 'Trial Sunday', body: 'One session to experience the programme before joining.' },
+    { title: 'Monthly Club', body: 'Four Sunday sessions per month.' },
+    { title: 'Term Membership', body: 'A structured 12-week learning journey.' },
+  ],
+  journey: [
+    { week: '01', theme: 'Soil & Compost', project: 'Make a compost ecosystem' },
+    { week: '02', theme: 'Seeds & Growing', project: 'Start a microgreen garden' },
+    { week: '03', theme: 'Bees & Pollination', project: 'Create a pollinator garden' },
+    { week: '04', theme: 'Animal Care', project: 'Understand animal needs' },
+    { week: '05', theme: 'Milk Lab', project: 'Make paneer or butter' },
+    { week: '06', theme: 'Fermentation', project: 'Start a fermentation experiment' },
+    { week: '07', theme: 'Grain to Bread', project: 'Grind, knead and bake' },
+    { week: '08', theme: 'Mud Architecture', project: 'Build a mini mud house' },
+    { week: '09', theme: 'Water & Irrigation', project: 'Design a water system' },
+    { week: '10', theme: 'Bugs & Biodiversity', project: 'Create a bug hotel' },
+    { week: '11', theme: 'Natural Materials', project: 'Make something useful' },
+    { week: '12', theme: 'Harvest & Market', project: 'Host a mini farmers’ market' },
+  ],
+  benefits: [
+    'Farm Club membership card',
+    'Personal learning and project portfolio',
+    'Monthly project showcases',
+    'Interaction with visiting practitioners',
+    'Priority registration for special experiences',
+    'Opportunities to participate in community projects',
+  ],
+  note: 'This is a proposed sample journey. Themes can rotate with seasons, age groups and ongoing projects. Session timings, age bands, capacity and membership prices are to be finalised by The Farm School team.',
+} as const;
 
 export interface Pillar {
   id: string;

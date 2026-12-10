@@ -1,239 +1,190 @@
-// The Farm School — Home.
+// The Farm School — homepage built from the client-provided website brief.
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
-  HERO,
-  MANIFESTO,
-  PILLARS,
-  PICNIC,
+  BRAND_COPY,
+  CURRICULUM_MODULES,
+  DEVELOPMENT_AREAS,
+  LEARNING_PATHWAYS,
+  SITE,
 } from '@/lib/content';
 import { Reveal } from '@/components/shared/Reveal';
-import { ButtonLink } from '@/components/ui/Button';
 import { VisitButton } from '@/components/ui/VisitButton';
-import { BotanicalRule } from '@/components/ui/Crest';
-import { DayRhythm } from '@/components/home/DayRhythm';
-import { Voices } from '@/components/home/Voices';
+import { HeroBackground } from '@/components/home/HeroBackground';
+import { HeroContent } from '@/components/home/HeroContent';
 
 export const metadata: Metadata = {
-  title: 'Experiential Learning on a Farm Campus near Dehradun',
-  description:
-    'The Farm School is an experiential, nature-based learning community at Banjarewala Grunt Village near Biharigarh: farm-to-table days, artisan craft and child-led inquiry for children and families.',
+  title: 'The World Is a Classroom',
+  description: BRAND_COPY.shortDescription,
   alternates: { canonical: 'https://thefarmschool.co.in/' },
-};
-
-const PILLAR_SPAN: Record<string, string> = {
-  wide: 'md:col-span-2',
-  standard: '',
-  tall: '',
 };
 
 export default function HomePage() {
   return (
     <>
-      {/* ——— 01 · Stage hero ——— */}
-      <section className="relative min-h-[88svh] flex items-center overflow-hidden hero-media pt-nav">
-        <img
-          src={HERO.image}
-          alt={HERO.imageAlt}
-          className="absolute inset-0 w-full h-full object-cover"
-          decoding="async"
-        />
-        <div className="stage-scrim absolute inset-0" aria-hidden="true" />
+      <HeroBackground />
+      <section className="relative z-[1] min-h-[100svh] flex flex-col justify-end md:justify-center overflow-hidden pb-10 md:pb-0 px-5 sm:px-8 md:px-10">
+        <HeroContent />
+        <div className="mt-7 flex items-center gap-3 text-white/70" aria-hidden="true">
+          <span className="block w-px h-10 bg-white/40" />
+          <span className="label text-white/70">Scroll to explore</span>
+        </div>
+      </section>
 
-        <div className="container relative w-full pt-20 pb-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
-            <div className="lg:col-span-8">
-              <Reveal>
-                <h1 className="hero-title">Where childhood grows wild, rooted &amp; curious</h1>
-                <p className="lead mt-6">{HERO.lede}</p>
-                <div className="flex flex-wrap gap-3 mt-8">
-                  <ButtonLink href="/programs" variant="primary" size="lg">
-                    Explore Programs
-                  </ButtonLink>
-                  <VisitButton variant="secondary" size="lg" topic="Campus visit">
-                    Book a Campus Visit
-                  </VisitButton>
-                </div>
-                <p className="label mt-6">Banjarewala Grunt Village, near Biharigarh</p>
-              </Reveal>
+      <div className="relative z-10 bg-[rgba(15,22,17,0.9)] text-paper">
+        {/* Learning philosophy */}
+        <section className="container py-section-s" aria-labelledby="belief-title">
+          <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-end">
+            <div className="lg:col-span-5">
+              <p className="eyebrow">{BRAND_COPY.realWorldLine}</p>
+              <h2 id="belief-title" className="section-title mt-4">
+                {BRAND_COPY.manifesto}
+              </h2>
             </div>
-
-            <Reveal delay={140} className="lg:col-span-4">
-              <aside className="bg-paper-3 border border-rule rounded-card p-6">
-                <p className="label">{PICNIC.eyebrow}</p>
-                <p className="serif text-[1.75rem] leading-tight mt-2">{PICNIC.title}</p>
-                <p className="text-sm text-ink-2 mt-2">{PICNIC.date}</p>
-                <p className="text-sm text-ink-2">{PICNIC.venue}</p>
-                <Link href="/events" className="text-link mt-4">
-                  See the full day
-                </Link>
-              </aside>
-            </Reveal>
-          </div>
-
-          <div className="mt-12 flex items-center gap-3 text-muted" aria-hidden="true">
-            <span className="block w-px h-10 bg-rule" />
-            <span className="label">Scroll</span>
-          </div>
-        </div>
-      </section>
-
-      {/* ——— 02 · Manifesto ——— */}
-      <section className="container py-section-s flex flex-col items-center text-center">
-        <Reveal>
-          <BotanicalRule className="text-accent mx-auto" />
-          <h2 className="serif text-[clamp(1.55rem,2.7vw,2.5rem)] leading-[1.34] max-w-[30ch] mx-auto mt-8">
-            {MANIFESTO.body}
-          </h2>
-        </Reveal>
-      </section>
-
-      {/* ——— 03 · Four pillars ——— */}
-      <section className="container pb-section" aria-labelledby="pillars-title">
-        <Reveal className="max-w-prose mb-10">
-          <h2 id="pillars-title" className="section-title">
-            Four ways the land teaches
-          </h2>
-          <p className="lead mt-4">
-            Soil, hand, mind and table: every day leans on the same four foundations.
-          </p>
-        </Reveal>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {PILLARS.map((pillar, i) => (
-            <Reveal
-              key={pillar.id}
-              delay={i * 70}
-              className={PILLAR_SPAN[pillar.span]}
-              as="article"
-            >
-              <div className="photo-frame aspect-[4/3] md:aspect-[16/10] h-full">
-                <img src={pillar.image} alt={pillar.imageAlt} loading="lazy" decoding="async" />
-                <div className="caption-scrim absolute inset-0" aria-hidden="true" />
-                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 z-[2]">
-                  <h3 className="title-sm text-paper">{pillar.title}</h3>
-                  <p className="text-sm text-paper-soft mt-2 max-w-[48ch] leading-relaxed">
-                    {pillar.body}
-                  </p>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* ——— 04 · The rhythm of a day ——— */}
-      <section className="bg-paper-2 py-section" aria-labelledby="day-title">
-        <div className="container">
-          <Reveal className="max-w-prose mb-10">
-            <h2 id="day-title" className="section-title">
-              The rhythm of a day
-            </h2>
-            <p className="lead mt-4">
-              One day, four movements, and no two of them finish the same way.
-            </p>
+            <div className="lg:col-span-7">
+              <p className="lead">
+                At The Farm School, children and people learn best when they experience things
+                first-hand. Through real-life projects, by observing, questioning, experimenting,
+                making and creating—and by understanding how the world around them works.
+              </p>
+              <p className="mt-5 text-ink-2">
+                {BRAND_COPY.peopleText}
+              </p>
+              <p className="mt-5 font-display text-[clamp(1.35rem,2.4vw,2rem)] leading-snug text-paper">
+                {BRAND_COPY.learningLine}
+              </p>
+            </div>
           </Reveal>
-          <Reveal delay={80}>
-            <DayRhythm />
-          </Reveal>
-        </div>
-      </section>
+        </section>
 
-      {/* ——— 05 · Community picnic spotlight ——— */}
-      <section className="container py-section" aria-labelledby="picnic-title">
-        <Reveal className="grid grid-cols-1 lg:grid-cols-2 gap-0 border border-rule rounded-card overflow-hidden">
-          <div className="photo-frame aspect-[4/3] lg:aspect-auto lg:min-h-[520px] rounded-none">
-            <img src={PICNIC.image} alt={PICNIC.imageAlt} loading="lazy" decoding="async" />
-          </div>
-
-          <div className="on-forest bg-forest text-paper p-7 sm:p-10 flex flex-col justify-center">
-            <h2 id="picnic-title" className="serif text-paper text-[clamp(2rem,3vw,3rem)] leading-[1.05]">
-              {PICNIC.title}
-            </h2>
-
-            <dl className="mt-6 space-y-3 text-sm">
-              <div className="flex gap-3 border-t border-rule pt-3">
-                <dt className="label text-muted w-20 shrink-0">Date</dt>
-                <dd className="text-paper">{PICNIC.date}</dd>
-              </div>
-              <div className="flex gap-3 border-t border-rule pt-3">
-                <dt className="label text-muted w-20 shrink-0">Venue</dt>
-                <dd className="text-paper">
-                  {PICNIC.venue}, {PICNIC.route}
-                </dd>
-              </div>
-              <div className="flex gap-3 border-t border-rule pt-3">
-                <dt className="label text-muted w-20 shrink-0">Fee</dt>
-                <dd className="text-paper">
-                  <span className="block">{PICNIC.feeAdult}</span>
-                  <span className="block">{PICNIC.feeChild}</span>
-                </dd>
-              </div>
-            </dl>
-
-            <ul className="mt-6 space-y-2 text-sm text-paper-soft list-none p-0">
-              {PICNIC.experiences.slice(0, 5).map(item => (
-                <li key={item} className="flex gap-3">
-                  <span className="dot" aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
+        {/* Holistic development */}
+        <section className="bg-paper-2 py-section text-ink" aria-labelledby="development-title">
+          <div className="container">
+            <Reveal className="max-w-prose mb-10">
+              <p className="eyebrow">The heart of our approach</p>
+              <h2 id="development-title" className="section-title mt-3">
+                Nurturing the whole child
+              </h2>
+              <p className="lead mt-4">
+                Our purpose is holistic development—not academic intelligence alone.
+              </p>
+            </Reveal>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {DEVELOPMENT_AREAS.map((area, i) => (
+                <Reveal key={area.title} delay={(i % 3) * 55} as="article" className="card p-6">
+                  <span className="figure text-accent">{String(i + 1).padStart(2, '0')}</span>
+                  <h3 className="title-sm mt-4">{area.title}</h3>
+                  <p className="text-sm text-ink-2 mt-2 leading-relaxed">{area.body}</p>
+                </Reveal>
               ))}
-            </ul>
+            </div>
+            <p className="mt-8 font-display text-[clamp(1.3rem,2vw,1.8rem)] leading-snug max-w-[42ch]">
+              Curious, confident, compassionate, capable and independent individuals.
+            </p>
+          </div>
+        </section>
 
-            <div className="flex flex-wrap gap-3 mt-8">
-              <ButtonLink href={PICNIC.registerUrl} variant="ochre" size="lg" external>
-                Register now
-              </ButtonLink>
-              <ButtonLink href="/events" variant="secondary" size="lg" className="text-paper border-onforest-line hover:bg-onforest-soft">
-                All experiences
-              </ButtonLink>
+        {/* Three clear ways to participate */}
+        <section className="container py-section" aria-labelledby="pathways-title">
+          <Reveal className="max-w-prose mb-10">
+            <p className="eyebrow">Find your way in</p>
+            <h2 id="pathways-title" className="section-title mt-3">
+              Three ways to experience The Farm School
+            </h2>
+          </Reveal>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            {LEARNING_PATHWAYS.map((path, i) => (
+              <Reveal
+                key={path.id}
+                delay={i * 70}
+                as="article"
+                className="card card-hover p-7 sm:p-8 flex flex-col min-h-[300px]"
+              >
+                <span className="figure text-accent">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="title-sm mt-5">{path.title}</h3>
+                <p className="text-sm text-ink-2 mt-3 leading-relaxed flex-1">{path.body}</p>
+                <Link href={path.href} className="text-link mt-7 self-start">
+                  {path.cta} <span aria-hidden="true">↗</span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        {/* Living curriculum preview */}
+        <section className="bg-paper-2 py-section text-ink" aria-labelledby="curriculum-title">
+          <div className="container">
+            <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+              <div className="max-w-prose">
+                <p className="eyebrow">Explore our living curriculum</p>
+                <h2 id="curriculum-title" className="section-title mt-3">
+                  Every question leads somewhere
+                </h2>
+                <p className="lead mt-4">
+                  Each module begins with a real-world question and leads to an experience, an
+                  experiment, a project or something children create.
+                </p>
+              </div>
+              <Link href="/programs" className="text-link shrink-0">
+                Explore all eight modules <span aria-hidden="true">↗</span>
+              </Link>
+            </Reveal>
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
+              {CURRICULUM_MODULES.map((module, i) => (
+                <Reveal key={module.id} delay={(i % 4) * 45} as="article" className="card p-5 sm:p-6">
+                  <span className="figure text-accent">{String(i + 1).padStart(2, '0')}</span>
+                  <h3 className="title-sm mt-3">{module.title}</h3>
+                  <p className="mt-3 text-sm text-ink-2 leading-relaxed">{module.topics}</p>
+                </Reveal>
+              ))}
             </div>
           </div>
-        </Reveal>
-      </section>
+        </section>
 
-      {/* ——— 06 · Parent voices ——— */}
-      <section className="bg-paper-2 py-section" aria-labelledby="voices-title">
-        <div className="container">
-          <Reveal className="max-w-prose mb-10">
-            <h2 id="voices-title" className="section-title">
-              Parent voices
-            </h2>
-            <p className="lead mt-4">What families and teachers tell us after a day in the field.</p>
+        {/* Upcoming experiences — no dates or prices are displayed until confirmed. */}
+        <section className="container py-section-s" aria-labelledby="upcoming-title">
+          <Reveal className="grid grid-cols-1 md:grid-cols-12 gap-6 items-end border-t border-rule pt-8">
+            <div className="md:col-span-8">
+              <p className="eyebrow">Upcoming experiences</p>
+              <h2 id="upcoming-title" className="section-title mt-3">
+                Make room for a day of learning
+              </h2>
+              <p className="mt-4 text-ink-2 max-w-[58ch]">
+                Ask the team about current dates, availability and details for Farm School
+                experiences.
+              </p>
+            </div>
+            <div className="md:col-span-4 flex flex-wrap gap-3 md:justify-end">
+              <Link href="/events" className="btn btn-primary">
+                Explore experiences
+              </Link>
+              <Link href="/contact" className="btn btn-secondary">
+                Ask about dates
+              </Link>
+            </div>
           </Reveal>
-          <Reveal delay={80}>
-            <Voices />
-          </Reveal>
-        </div>
-      </section>
+        </section>
 
-      {/* ——— 07 · Closing invitation ——— */}
-      <section className="bg-ochre-deep text-paper py-section" aria-labelledby="invite-title">
-        <div className="container flex flex-col md:flex-row md:items-end justify-between gap-8">
-          <Reveal className="max-w-prose">
-            <h2 id="invite-title" className="serif text-paper text-[clamp(2rem,3.4vw,3.25rem)] leading-[1.05]">
-              Come and see it for yourself
-            </h2>
-            <p className="mt-4 text-paper max-w-[46ch]">
-              Walk the fields with a facilitator, meet the team and watch a working morning unfold
-              before you decide anything.
-            </p>
+        {/* Closing */}
+        <section className="container py-section-s" aria-labelledby="closing-title">
+          <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <div className="lg:col-span-8">
+              <p className="eyebrow">{SITE.address.line1} · {SITE.address.line2}</p>
+              <h2 id="closing-title" className="font-display text-[clamp(2rem,4vw,3.8rem)] leading-[1.05] mt-4">
+                {BRAND_COPY.closing}
+              </h2>
+            </div>
+            <div className="lg:col-span-4 flex flex-wrap gap-3 lg:justify-end">
+              <VisitButton variant="primary" size="lg" topic="Farm visit enquiry">
+                Book an experience
+              </VisitButton>
+              <Link href="/collaborate" className="btn btn-secondary btn-lg">
+                Collaborate
+              </Link>
+            </div>
           </Reveal>
-          <Reveal delay={100} className="flex flex-wrap gap-3 shrink-0">
-            <VisitButton variant="invert" size="lg" topic="Campus visit">
-              Book a Campus Visit
-            </VisitButton>
-            <ButtonLink
-              href="tel:+918979349520"
-              variant="secondary"
-              size="lg"
-              className="text-paper border-onforest-line hover:bg-onforest-soft"
-            >
-              Call the campus
-            </ButtonLink>
-          </Reveal>
-        </div>
-      </section>
+        </section>
+      </div>
     </>
   );
 }

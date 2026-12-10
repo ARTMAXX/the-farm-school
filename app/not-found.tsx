@@ -34,7 +34,7 @@ export default function NotFound() {
 
         <p className="text-sm text-ink-2 mt-9">
           Or reach us directly on{' '}
-          <Link href="/admissions" className="text-link">
+          <Link href="/contact" className="text-link">
             the admissions page
           </Link>
           .

@@ -59,6 +59,9 @@
 
   /* derived shades — declared here so no rule below invents a colour */
   --color-accent-hover: #243d29;
+  --color-accent-fill: #2d4a32;      /* canopy green as a solid fill */
+  --color-accent-fill-hover: #243d29;
+  --color-on-ochre: #f7f5ee;         /* type on terracotta fills */
   --color-ochre-hover: #b36f43;
   --color-ochre-deep: #a05e37;   /* ochre carrying type — 4.6:1 with linen */
   --color-ochre-deep-hover: #8a4f2d;
@@ -87,6 +90,53 @@
   --shadow-card: 0 1px 2px rgba(26, 36, 27, 0.05);
   --shadow-lift: 0 18px 40px -24px rgba(26, 36, 27, 0.4);
   --grain-opacity: 0.035;
+}
+
+/* ————————————————— Night canvas —————————————————
+ * The site reads as one dark stage matched to the hero video: linen becomes
+ * night linen, ink becomes warm light, canopy green splits into a readable
+ * text green and a solid fill green. Blocks that were already dark (forest
+ * bands, ochre bands, photo captions, the lightbox) opt back into the
+ * linen-on-dark treatment through the restore rule below. */
+:root {
+  --color-paper: #0f1611;        /* night linen — primary canvas */
+  --color-paper-2: #141d16;      /* soft night — secondary surface */
+  --color-paper-3: #1a241d;      /* raised night — elevated card */
+  --color-paper-blur: rgba(15, 22, 17, 0.9);
+  --color-ink: #f2f0e7;          /* primary text on night (15:1) */
+  --color-ink-2: #c9cfc7;        /* body text on night (11:1) */
+  --color-muted: #a6afa5;        /* labels and metadata */
+  --color-dim: #8b958a;          /* tertiary metadata */
+  --color-rule: rgba(247, 245, 238, 0.16); /* hairline borders */
+  --color-accent: #8fbf94;       /* canopy green, lifted for type on night */
+  --color-accent-hover: #a9d0ad;
+  --color-accent-fill: #2f5a37;  /* canopy green as a solid fill */
+  --color-accent-fill-hover: #274c2f;
+  --color-accent-soft: rgba(143, 191, 148, 0.12);
+  --color-accent-line: rgba(143, 191, 148, 0.38);
+  --color-accent-ring: rgba(143, 191, 148, 0.28);
+  --color-focus: #d18b5f;        /* terracotta focus ring on night */
+  --color-error: oklch(72% 0.14 25);
+  --color-backdrop: rgba(5, 9, 6, 0.72);
+  --color-scrim-strong: rgba(5, 9, 6, 0.82);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-lift: 0 18px 40px -24px rgba(0, 0, 0, 0.75);
+}
+
+/* restore — dark bands and photo captions keep type on linen */
+.on-forest,
+.bg-forest,
+.bg-ochre,
+.bg-ochre-deep,
+.bg-backdrop,
+.photo-frame {
+  --color-paper: #f7f5ee;
+  --color-paper-soft: rgba(247, 245, 238, 0.8);
+  --color-ink: #1a241b;
+  --color-ink-2: #4a554b;
+  --color-muted: #4a554b;
+  --color-dim: #4a554b;
+  --color-rule: rgba(26, 36, 27, 0.12);
 }
 
 /* dark inverted bands carry their own focus colour */

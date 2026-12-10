@@ -2,71 +2,37 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
-import { FOOTER_COLUMNS, LEGAL_LINKS, SITE, wa } from '@/lib/content';
+import { FOOTER_COLUMNS, LEGAL_LINKS, SITE, BRAND_COPY, wa } from '@/lib/content';
 import { Crest } from '@/components/ui/Crest';
 
 export function SiteFooter() {
-  const [email, setEmail] = useState('');
-  const [note, setNote] = useState('');
-
-  const joinDispatch = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.includes('@')) {
-      setNote('Please enter a valid email address.');
-      return;
-    }
-    window.open(
-      wa(`Hello! Please add ${email} to The Farm School Community Dispatch.`),
-      '_blank',
-      'noopener'
-    );
-    setNote('WhatsApp is open: send the message and you are on the list.');
-  };
-
   return (
-    <footer className="on-forest bg-forest text-paper">
+    <footer className="relative z-10 on-forest bg-forest text-paper">
       <div className="container pt-section-s pb-10">
         {/* mast statement */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 pb-14 border-b border-rule">
           <div className="lg:col-span-7">
             <Crest size={34} className="text-muted mb-6" />
             <p className="serif text-paper text-[clamp(2rem,3.6vw,3.4rem)] leading-[1.06] max-w-[18ch]">
-              A farm is one of our classrooms. The village is another.
+              {BRAND_COPY.finalThought}
             </p>
             <p className="mt-5 text-muted max-w-[46ch] leading-relaxed">
-              The world is our curriculum, and it is best learned with your hands in it.
+              {BRAND_COPY.shortDescription}
             </p>
+            <div className="flex flex-wrap gap-3 mt-6">
+              <Link href="/contact" className="btn btn-ochre">Book an experience</Link>
+              <Link href="/collaborate" className="btn btn-secondary text-paper border-onforest-line hover:bg-onforest-soft">
+                Collaborate
+              </Link>
+            </div>
           </div>
-
           <div className="lg:col-span-5">
-            <h2 className="title-sm text-paper mb-2">Community dispatch</h2>
-            <p className="text-sm text-muted mb-4 max-w-[42ch]">
-              Seasonal programmes, picnic dates and notes from the field. Sent when there is something
-              worth saying.
+            <h2 className="title-sm text-paper mb-3">The world is a classroom.</h2>
+            <p className="font-display text-[clamp(1.5rem,2.4vw,2.2rem)] leading-snug text-paper">
+              {BRAND_COPY.supportingLine}
             </p>
-            <form onSubmit={joinDispatch} noValidate className="flex flex-col sm:flex-row gap-2">
-              <label htmlFor="dispatch-email" className="sr-only">
-                Email address
-              </label>
-              <input
-                id="dispatch-email"
-                type="email"
-                className="input flex-1 bg-transparent text-paper border-rule placeholder:text-dim"
-                placeholder="you@example.com"
-                value={email}
-                onChange={e => {
-                  setEmail(e.target.value);
-                  setNote('');
-                }}
-                aria-describedby="dispatch-note"
-              />
-              <button type="submit" className="btn btn-ochre">
-                Join the dispatch
-              </button>
-            </form>
-            <p id="dispatch-note" className="field-hint mt-2 text-muted" aria-live="polite">
-              {note || 'No spam, no sharing your address.'}
+            <p className="text-sm text-muted mt-4 max-w-[42ch]">
+              {BRAND_COPY.learningLine}
             </p>
           </div>
         </div>
@@ -93,7 +59,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="label text-dim mb-4">Programs</h3>
+            <h3 className="label text-dim mb-4">{FOOTER_COLUMNS[0].title}</h3>
             <ul className="space-y-2.5 text-sm">
               {FOOTER_COLUMNS[0].links.map(link => (
                 <li key={link.label}>
@@ -106,7 +72,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="label text-dim mb-4">Quick links</h3>
+            <h3 className="label text-dim mb-4">{FOOTER_COLUMNS[1].title}</h3>
             <ul className="space-y-2.5 text-sm">
               {FOOTER_COLUMNS[1].links.map(link => (
                 <li key={link.label}>

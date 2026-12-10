@@ -18,6 +18,7 @@ const config: Config = {
         muted: 'var(--color-muted)',
         rule: 'var(--color-rule)',
         accent: 'var(--color-accent)',
+        'accent-fill': 'var(--color-accent-fill)',
         'accent-ink': 'var(--color-accent-ink)',
         sage: 'var(--color-sage)',
         ochre: 'var(--color-ochre)',
