@@ -149,4 +149,32 @@
   .contact-section {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .founder-letter,
+  .founder-teaser {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .founder-margin {
+    position: static;
+  }
+
+  .founder-quote-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .founder-quote-mark {
+    font-size: 3.2rem;
+    line-height: 0.5;
+  }
+
+  .founder-close-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .founder-continuation {
+    padding-block: var(--section-gap-s);
+  }
 }

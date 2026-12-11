@@ -18,8 +18,8 @@ export default function CollaboratePage() {
         eyebrow="Schools and organisations"
         title="Farm School Goes Places."
         description="We bring our philosophy and programmes to schools, institutions, communities and organisations."
-        image="/assets/curated/community.jpg"
-        imageAlt="A small group standing together in an open field at sunset"
+        image="/assets/join/join-hero.jpg?v=2"
+        imageAlt="A group of parents and children gathered together under the pavilion"
         action={{ href: '/contact?interest=School%20Collaboration', label: 'Start a conversation' }}
       />
 

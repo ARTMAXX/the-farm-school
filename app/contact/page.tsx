@@ -18,8 +18,8 @@ export default function ContactPage() {
         eyebrow="Contact"
         title="Let’s make a plan."
         description="Share your group, interests and preferred dates. The Farm School team will follow up to confirm details and next steps."
-        image="/assets/curated/community.jpg"
-        imageAlt="A small group standing together in an open field at sunset"
+        image="/assets/contact/contact-hero.jpg?v=2"
+        imageAlt="Families and friends gathered together on the farm"
         action={{ href: '#enquiry-form', label: 'Make an enquiry' }}
       />
 

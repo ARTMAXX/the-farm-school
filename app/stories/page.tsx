@@ -14,22 +14,22 @@ export const metadata: Metadata = {
 const STORY_THEMES = [
   {
     title: 'Soil and growing',
-    image: '/assets/curated/farming.jpg',
+    image: '/assets/curated/farming.jpg?v=2',
     alt: 'A wheat field with two people in the distance',
   },
   {
     title: 'Food and the harvest',
-    image: '/assets/curated/field-hands.jpg',
+    image: '/assets/curated/field-hands.jpg?v=2',
     alt: 'Fresh vegetables arranged in baskets',
   },
   {
     title: 'Animals and rural life',
-    image: '/assets/curated/dairy.jpg',
+    image: '/assets/curated/dairy.jpg?v=2',
     alt: 'Close view of a cow at a farm',
   },
   {
     title: 'Making with our hands',
-    image: '/assets/curated/pottery.jpg',
+    image: '/assets/curated/pottery.jpg?v=2',
     alt: 'Handmade ceramic vessels on a shelf',
   },
 ];
@@ -41,8 +41,8 @@ export default function StoriesPage() {
         eyebrow="Stories and learning notes"
         title="Learning is something we live."
         description="A place for project stories, learner creations, community perspectives and updates from a living classroom."
-        image="/assets/curated/pottery.jpg"
-        imageAlt="Handmade ceramic vessels on a shelf"
+        image="/assets/curated/pottery.jpg?v=2"
+        imageAlt="Clay being shaped on a pottery wheel"
         action={{ href: '/programs', label: 'Explore the curriculum' }}
       />
 

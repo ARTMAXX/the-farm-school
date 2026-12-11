@@ -19,16 +19,16 @@ export const metadata: Metadata = {
 
 const PATHWAY_IMAGES = [
   {
-    src: '/assets/curated/dairy.jpg',
-    alt: 'Close view of a cow at a farm',
+    src: '/assets/curated/dairy.jpg?v=2',
+    alt: 'A woman feeding the goats in the shed',
   },
   {
-    src: '/assets/curated/farming.jpg',
-    alt: 'A wheat field with two people in the distance',
+    src: '/assets/curated/farming.jpg?v=2',
+    alt: 'The tractor and the hut at the edge of the fields',
   },
   {
-    src: '/assets/curated/community.jpg',
-    alt: 'A small group standing together in an open field at sunset',
+    src: '/assets/curated/community.jpg?v=2',
+    alt: 'Families seated together on hay bales',
   },
 ];
 
@@ -53,8 +53,8 @@ export default function HomePage() {
             <Reveal className="lg:col-span-7" delay={90}>
               <figure className="editorial-photo">
                 <img
-                  src="/assets/curated/farming.jpg"
-                  alt="A wheat field with two people in the distance"
+                  src="/assets/curated/farming.jpg?v=2"
+                  alt="The tractor and the hut at the edge of the fields"
                   loading="lazy"
                   decoding="async"
                 />
@@ -188,8 +188,8 @@ export default function HomePage() {
           <Reveal className="club-feature">
             <figure className="club-feature-image">
               <img
-                src="/assets/curated/community.jpg"
-                alt="A small group standing together in an open field at sunset"
+                src="/assets/curated/community.jpg?v=2"
+                alt="Families seated together on hay bales"
                 loading="lazy"
                 decoding="async"
               />

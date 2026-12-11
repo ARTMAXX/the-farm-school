@@ -18,8 +18,8 @@ export default function FarmClubPage() {
         eyebrow="Sunday School proposal"
         title="Farm Club"
         description={`${FARM_CLUB.positioning} ${FARM_CLUB.description}`}
-        image="/assets/hero/home-hero.jpg"
-        imageAlt="Children playing outdoors under trees"
+        image="/assets/farm-club/farm-club-hero.jpg?v=2"
+        imageAlt="Children digging in the soil while adults look on"
         action={{ href: '/contact?interest=Farm%20Club', label: 'Register your interest' }}
       />
 

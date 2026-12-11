@@ -6,6 +6,7 @@ const SITE = 'https://thefarmschool.co.in';
 const PAGES = [
   '',
   '/about',
+  '/founder',
   '/programs',
   '/farm-club',
   '/campus',

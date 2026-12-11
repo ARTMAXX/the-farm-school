@@ -12,11 +12,6 @@ function useTypewriter(text: string, speed = 38, startDelay = 600) {
   useEffect(() => {
     setDisplayed('');
     setDone(false);
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setDisplayed(text);
-      setDone(true);
-      return;
-    }
 
     let i = 0;
     let interval: ReturnType<typeof setInterval> | undefined;
@@ -52,10 +47,6 @@ export function HeroContent() {
   const [pillsIn, setPillsIn] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setPillsIn(true);
-      return;
-    }
     const t = setTimeout(() => setPillsIn(true), 400);
     return () => clearTimeout(t);
   }, []);

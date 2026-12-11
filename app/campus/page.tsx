@@ -18,8 +18,8 @@ export default function CampusPage() {
         eyebrow="Visit the farm"
         title="Come to the farm."
         description="Explore learning through nature, food, animals, farming, artisans, communities and real-world experiences."
-        image="/assets/curated/dairy.jpg"
-        imageAlt="Close view of a cow at a farm"
+        image="/assets/hero-farm.jpg?v=2"
+        imageAlt="The thatched pavilion and the farm campus"
         action={{ href: '/contact?interest=Farm%20Visit', label: 'Plan your farm visit' }}
       />
 

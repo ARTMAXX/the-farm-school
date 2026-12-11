@@ -1030,6 +1030,210 @@
     max-width: 10ch;
   }
 
+  /* ——— founder letter ——— */
+  .founder-letter {
+    display: grid;
+    grid-template-columns: minmax(0, 0.46fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(2rem, 6vw, 6rem);
+    padding-block: var(--section-gap) var(--section-gap-s);
+  }
+
+  .founder-margin {
+    position: sticky;
+    top: calc(var(--nav-h) + 2.5rem);
+  }
+
+  .founder-margin-inner {
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .founder-name {
+    margin-top: 1rem;
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 2.4vw, 2.3rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+
+  .founder-role {
+    margin-top: 0.4rem;
+    color: var(--color-muted);
+    font-family: var(--font-outlier);
+    font-size: 0.66rem;
+    letter-spacing: 0.07em;
+    line-height: 1.55;
+    text-transform: uppercase;
+  }
+
+  .founder-body {
+    max-width: 41rem;
+  }
+
+  .founder-body p {
+    margin-top: 1.45rem;
+    color: var(--color-ink-2);
+    font-size: clamp(1.05rem, 1.1vw, 1.15rem);
+    line-height: 1.75;
+  }
+
+  .founder-body .founder-lede {
+    margin-top: 0;
+    max-width: 46ch;
+    color: var(--color-ink);
+    font-size: var(--text-lead);
+    line-height: 1.55;
+  }
+
+  .founder-quote {
+    padding-block: clamp(4rem, 8vw, 7rem);
+    background: var(--color-forest);
+    color: var(--color-paper);
+  }
+
+  .founder-quote-inner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    max-width: 72rem;
+  }
+
+  .founder-quote-mark {
+    color: var(--color-ochre);
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 7vw, 6.5rem);
+    font-weight: 600;
+    line-height: 0.62;
+  }
+
+  .founder-quote blockquote {
+    margin: 0;
+  }
+
+  .founder-quote blockquote p {
+    max-width: 27ch;
+    color: var(--color-paper);
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 3.2vw, 2.9rem);
+    font-weight: 600;
+    letter-spacing: -0.038em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .founder-quote cite {
+    display: block;
+    margin-top: 1.9rem;
+    color: var(--color-dim);
+    font-family: var(--font-outlier);
+    font-size: 0.68rem;
+    font-style: normal;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .founder-continuation {
+    max-width: 46rem;
+    padding-block: var(--section-gap-s) var(--section-gap);
+  }
+
+  .founder-continuation p:not(.founder-signature):not(.founder-signature-role) {
+    margin-top: 1.45rem;
+    color: var(--color-ink-2);
+    font-size: clamp(1.05rem, 1.1vw, 1.15rem);
+    line-height: 1.75;
+  }
+
+  .founder-signoff {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .founder-signature {
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.6vw, 3.1rem);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+
+  .founder-signature-role {
+    margin-top: 0.4rem;
+    color: var(--color-muted);
+    font-family: var(--font-outlier);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .founder-close {
+    padding-block: var(--section-gap-s);
+    background: var(--color-forest);
+    color: var(--color-paper);
+  }
+
+  .founder-close .eyebrow,
+  .founder-close .section-title {
+    color: var(--color-paper);
+  }
+
+  .founder-close-inner {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .founder-close-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .founder-teaser {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    padding-block: 0 var(--section-gap);
+  }
+
+  .founder-teaser-image {
+    width: 100%;
+    aspect-ratio: 1.08;
+    object-fit: cover;
+    border-radius: calc(var(--radius-card) * 1.5);
+  }
+
+  .founder-teaser-copy {
+    align-self: center;
+  }
+
+  .founder-teaser-quote {
+    max-width: 30ch;
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.16;
+    text-wrap: balance;
+  }
+
+  .founder-teaser-role {
+    margin-top: 1rem;
+    color: var(--color-muted);
+    font-family: var(--font-outlier);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
   .btn-arrow {
     display: inline-grid;
     width: 1.8rem;

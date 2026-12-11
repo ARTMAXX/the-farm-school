@@ -12,17 +12,25 @@ export function Voices() {
   const go = (delta: number) =>
     setIndex(i => (i + delta + TESTIMONIALS.length) % TESTIMONIALS.length);
 
+  const initials = current.author
+    .replace(/^(mr|ms|mrs|dr)\.?\s+/i, '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map(word => word[0])
+    .join('')
+    .toUpperCase();
+
   return (
     <div className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-start">
       <div className="lg:col-span-4 flex items-center gap-4">
-        <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden bg-paper-2 shrink-0">
-          <img
-            src={current.avatar}
-            alt={current.author}
-            className="w-full h-full object-cover"
-            loading="eager"
-            decoding="async"
-          />
+        <div
+          className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-forest text-paper flex items-center justify-center shrink-0"
+          aria-hidden="true"
+        >
+          <span className="font-semibold tracking-wide text-[1.15rem] sm:text-[1.35rem]">
+            {initials}
+          </span>
         </div>
         <div>
           <p className="title-sm">{current.author}</p>
