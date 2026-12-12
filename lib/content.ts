@@ -81,8 +81,8 @@ export const HERO = {
   lede: 'And our curriculum is LIFE. A Forest School rooted in a farm.',
   description:
     'We believe learning doesn’t need four walls. It happens in the fields, with animals, through soil, food, nature, people and everyday experiences.',
-  image: '/assets/hero/home-hero-v2.jpg?v=2',
-  imageAlt: 'Children playing together among the trees at The Farm School',
+  image: '/assets/hero/home-hero-original.jpg',
+  imageAlt: 'Children playing with a ball in the green field at The Farm School',
 };
 
 export const MANIFESTO = {

@@ -4,7 +4,7 @@
 // hero type stays legible at every width.
 'use client';
 
-const HERO_IMAGE_SRC = '/assets/hero/home-hero-v2.jpg?v=2';
+const HERO_IMAGE_SRC = '/assets/hero/home-hero-original.jpg';
 
 export function HeroBackground() {
   return (
@@ -23,9 +23,8 @@ export function HeroBackground() {
         fetchPriority="high"
         decoding="async"
       />
-      {/* Scrim — keeps white type legible over the bright sky and grass while
-          letting the sunlight through on the right side. */}
-      <div className="absolute inset-0 bg-[linear-gradient(105deg,rgba(15,23,16,0.72)_0%,rgba(15,23,16,0.42)_45%,rgba(15,23,16,0.18)_100%)]" />
+      {/* Scrim — keeps white type legible over the bright sky and grass. */}
+      <div className="absolute inset-0 bg-[linear-gradient(105deg,rgba(15,23,16,0.82)_0%,rgba(15,23,16,0.55)_45%,rgba(15,23,16,0.30)_100%)]" />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[rgba(15,22,17,0.88)]" />
     </div>
   );

@@ -13,17 +13,17 @@ export const metadata: Metadata = {
 
 const CAMPUS_STRIP = [
   {
-    src: '/assets/gallery/outdoor-class.jpg?v=2',
+    src: '/assets/gallery/thumb/outdoor-class.jpg?v=2',
     alt: 'Children and facilitators seated in a semicircle outdoors',
     caption: 'Learning outdoors, every day',
   },
   {
-    src: '/assets/gallery/dairy.jpg?v=2',
+    src: '/assets/gallery/thumb/dairy.jpg?v=2',
     alt: 'A woman feeding the goats at the shed',
     caption: 'Animals are part of the day',
   },
   {
-    src: '/assets/gallery/cane-weaving.jpg?v=2',
+    src: '/assets/gallery/thumb/cane-weaving.jpg?v=2',
     alt: 'A woman grinding grain on a stone mill while another woman watches',
     caption: 'Grain, ground by hand',
   },

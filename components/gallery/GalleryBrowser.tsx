@@ -5,6 +5,11 @@ import { GALLERY, GALLERY_CATEGORIES, type GalleryImage } from '@/lib/content';
 
 type CategoryId = (typeof GALLERY_CATEGORIES)[number]['id'];
 
+/** Grid uses a 640px thumbnail; the lightbox loads the full-size photo. */
+function thumbSrc(src: string) {
+  return src.replace('/assets/gallery/', '/assets/gallery/thumb/');
+}
+
 export function GalleryBrowser() {
   const [category, setCategory] = useState<CategoryId>('all');
   const [open, setOpen] = useState<number | null>(null);
@@ -82,7 +87,7 @@ export function GalleryBrowser() {
               className="group block w-full overflow-hidden rounded-card bg-paper-2 shadow-card transition-shadow duration-short hover:shadow-lift"
             >
               <img
-                src={image.src}
+                src={thumbSrc(image.src)}
                 alt={image.alt}
                 loading="lazy"
                 decoding="async"
