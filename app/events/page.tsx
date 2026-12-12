@@ -18,8 +18,8 @@ export default function EventsPage() {
         eyebrow="Experiences"
         title="Make a day of learning."
         description="Come for a farm visit, a school field trip, a community gathering, a workshop or a seasonal experience."
-        image="/assets/curated/thali.jpg?v=2"
-        imageAlt="A group sharing rotis and curries at a long table outdoors"
+        image="/assets/events/meal.jpg?v=2"
+        imageAlt="Families sharing a meal at a long table under the pavilion"
         action={{ href: '/contact?interest=Farm%20Visit', label: 'Ask about dates' }}
       />
 

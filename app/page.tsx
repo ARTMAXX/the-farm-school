@@ -19,12 +19,12 @@ export const metadata: Metadata = {
 
 const PATHWAY_IMAGES = [
   {
-    src: '/assets/curated/dairy.jpg?v=2',
-    alt: 'A woman feeding the goats in the shed',
+    src: '/assets/home/cattle.jpg?v=2',
+    alt: 'A man carrying a child through the cattle shed',
   },
   {
-    src: '/assets/curated/farming.jpg?v=2',
-    alt: 'The tractor and the hut at the edge of the fields',
+    src: '/assets/home/goes-places.jpg?v=2',
+    alt: 'Adults and children sharing a table under a canopy on the farm',
   },
   {
     src: '/assets/home/come-campus.jpg?v=2',
@@ -53,13 +53,12 @@ export default function HomePage() {
             <Reveal className="lg:col-span-7" delay={90}>
               <figure className="editorial-photo">
                 <img
-                  src="/assets/curated/farming.jpg?v=2"
-                  alt="The tractor and the hut at the edge of the fields"
+                  src="/assets/home/belief-table.jpg?v=2"
+                  alt="Hands serving food at a table outdoors"
                   loading="lazy"
                   decoding="async"
                 />
               </figure>
-              <p className="visual-note">Illustrative photo</p>
               <p className="mt-5 max-w-[58ch] text-ink-2 leading-relaxed">
                 At The Farm School, children and people learn best through first-hand experience.
                 They observe, question, experiment, make and create while discovering how the world
@@ -188,12 +187,12 @@ export default function HomePage() {
           <Reveal className="club-feature">
             <figure className="club-feature-image">
               <img
-                src="/assets/curated/community.jpg?v=2"
-                alt="Families seated together on hay bales"
+                src="/assets/home/community-table.jpg?v=2"
+                alt="Families seated together at low tables outdoors on the farm"
                 loading="lazy"
                 decoding="async"
               />
-              <figcaption className="visual-note">Illustrative photo</figcaption>
+              <figcaption className="visual-note">A Sunday with families on the farm</figcaption>
             </figure>
             <div className="club-feature-copy">
               <h2 id="farm-club-title" className="section-title">

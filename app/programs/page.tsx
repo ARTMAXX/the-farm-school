@@ -18,8 +18,8 @@ export default function ProgramsPage() {
         eyebrow="Our curriculum"
         title="A curriculum made of life."
         description="Every module begins with a real-world question and leads to an experience, an experiment, a project or something children create."
-        image="/assets/curated/field-hands.jpg?v=2"
-        imageAlt="Planting seedlings into terracotta pots"
+        image="/assets/programs/hero.jpg?v=2"
+        imageAlt="Families and facilitators gathered together on the campus"
         action={{ href: '/contact?interest=School%20Collaboration', label: 'Bring learning to your school' }}
       />
 
