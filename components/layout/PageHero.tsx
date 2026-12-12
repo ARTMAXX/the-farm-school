@@ -17,7 +17,7 @@ export function PageHero({
   description,
   image,
   imageAlt,
-  caption = 'Illustrative photo',
+  caption,
   action,
 }: PageHeroProps) {
   return (
@@ -36,7 +36,7 @@ export function PageHero({
       <Reveal className="page-hero-image-wrap" delay={100}>
         <figure>
           <img className="page-hero-image" src={image} alt={imageAlt} fetchPriority="high" />
-          <figcaption className="visual-note">{caption}</figcaption>
+          {caption && <figcaption className="visual-note">{caption}</figcaption>}
         </figure>
       </Reveal>
     </section>
