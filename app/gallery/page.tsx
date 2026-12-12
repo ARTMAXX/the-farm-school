@@ -18,8 +18,8 @@ export default function GalleryPage() {
         eyebrow="Gallery"
         title="A day on the farm, in pictures."
         description="Field work, animals, craft, cooking and the unhurried hours in between. This is what learning looks like here."
-        image="/assets/gallery/outdoor-class.jpg?v=2"
-        imageAlt="Children and facilitators seated in a semicircle outdoors during a morning session"
+        image="/assets/gallery/entrance.jpg?v=2"
+        imageAlt="The decorated entrance wall with the Farm School sign and potted plants"
         caption="Photos from The Farm School campus"
         action={{ href: '/campus', label: 'Plan a visit' }}
       />

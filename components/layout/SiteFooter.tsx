@@ -14,10 +14,11 @@ export function SiteFooter() {
           <div className="lg:col-span-7">
             <Crest size={34} className="text-muted mb-6" />
             <p className="serif text-paper text-[clamp(2rem,3.6vw,3.4rem)] leading-[1.06] max-w-[18ch]">
-              {BRAND_COPY.finalThought}
+              {BRAND_COPY.closing}
             </p>
             <p className="mt-5 text-muted max-w-[46ch] leading-relaxed">
-              {BRAND_COPY.shortDescription}
+              A Forest School rooted in a working farm in the Doon valley — open to schools,
+              families and communities.
             </p>
             <div className="flex flex-wrap gap-3 mt-6">
               <Link href="/contact" className="btn btn-ochre">Book an experience</Link>

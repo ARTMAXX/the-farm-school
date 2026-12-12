@@ -27,8 +27,8 @@ const PATHWAY_IMAGES = [
     alt: 'The tractor and the hut at the edge of the fields',
   },
   {
-    src: '/assets/curated/community.jpg?v=2',
-    alt: 'Families seated together on hay bales',
+    src: '/assets/home/come-campus.jpg?v=2',
+    alt: 'A sunny courtyard with a table and hay bales on the campus',
   },
 ];
 

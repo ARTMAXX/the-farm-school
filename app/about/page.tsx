@@ -13,9 +13,9 @@ export const metadata: Metadata = {
 
 const CAMPUS_STRIP = [
   {
-    src: '/assets/gallery/thumb/outdoor-class.jpg?v=2',
-    alt: 'Children and facilitators seated in a semicircle outdoors',
-    caption: 'Learning outdoors, every day',
+    src: '/assets/gallery/thumb/assembly-court.jpg?v=2',
+    alt: 'Cane stools and clay pots set out under the pavilion',
+    caption: 'Where the day begins',
   },
   {
     src: '/assets/gallery/thumb/dairy.jpg?v=2',

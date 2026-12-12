@@ -14,23 +14,23 @@ export const metadata: Metadata = {
 const STORY_THEMES = [
   {
     title: 'Soil and growing',
-    image: '/assets/curated/farming.jpg?v=2',
-    alt: 'A wheat field with two people in the distance',
+    image: '/assets/gallery/planting.jpg?v=2',
+    alt: 'Two women planting in an open field while children watch',
   },
   {
     title: 'Food and the harvest',
-    image: '/assets/curated/field-hands.jpg?v=2',
-    alt: 'Fresh vegetables arranged in baskets',
+    image: '/assets/gallery/food-hands.jpg?v=2',
+    alt: 'Hands holding a bowl of food at a table outdoors',
   },
   {
     title: 'Animals and rural life',
-    image: '/assets/curated/dairy.jpg?v=2',
-    alt: 'Close view of a cow at a farm',
+    image: '/assets/gallery/cow-feeding.jpg?v=2',
+    alt: 'A woman feeding a cow in the shed',
   },
   {
     title: 'Making with our hands',
-    image: '/assets/curated/pottery.jpg?v=2',
-    alt: 'Handmade ceramic vessels on a shelf',
+    image: '/assets/curated/artisan.jpg?v=2',
+    alt: 'A potter and a visitor working at the wheel in the studio',
   },
 ];
 

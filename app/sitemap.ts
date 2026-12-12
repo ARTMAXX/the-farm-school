@@ -12,6 +12,7 @@ const PAGES = [
   '/campus',
   '/collaborate',
   '/stories',
+  '/gallery',
   '/contact',
   '/events',
   '/privacy',

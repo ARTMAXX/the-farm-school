@@ -752,17 +752,16 @@ export const GALLERY_CATEGORIES: { id: GalleryImage['category'] | 'all'; label: 
 export const GALLERY: GalleryImage[] = [
   /* fields */
   { src: '/assets/gallery/farming.jpg?v=2', alt: 'The tractor and the hut at the edge of the fields', caption: 'The tractor at the edge of the fields', category: 'fields' },
-  { src: '/assets/gallery/field-work-kids.jpg?v=2', alt: 'Adults and children working a mound of soil in the open field', caption: 'Everyone digs in', category: 'fields' },
-  { src: '/assets/gallery/planting.jpg?v=2', alt: 'Two women planting in an open field while children watch', caption: 'Planting the winter rows', category: 'fields' },
+  { src: '/assets/gallery/field-work-kids.jpg?v=2', alt: 'Adults and children working a mound of soil in the open field', caption: 'Everyone digs in', category: 'fields' },
   { src: '/assets/gallery/village-farm.jpg?v=2', alt: 'Farm buildings with bunting at the edge of the village', caption: 'The campus at the village edge', category: 'fields' },
   { src: '/assets/gallery/harvest.jpg?v=2', alt: 'Pots and jars laid out on a table under the thatched pavilion', caption: 'Everything made on the campus', category: 'fields' },
   { src: '/assets/gallery/field-hands.jpg?v=2', alt: 'Potted plants being set out on a stand', caption: 'Potted plants for the beds', category: 'fields' },
-  { src: '/assets/gallery/grounds.jpg?v=2', alt: 'The open ground and trees at the centre of the campus', caption: 'The open ground at midday', category: 'fields' },
+  { src: '/assets/gallery/grounds.jpg?v=2', alt: 'The open ground and trees at the centre of the campus', caption: 'The open ground at midday', category: 'fields' },
+  { src: '/assets/gallery/open-ground.jpg?v=2', alt: 'The grass and trees on the far side of the campus', caption: 'The far side of the campus', category: 'fields' },
   { src: '/assets/gallery/birds.jpg?v=2', alt: 'A line of birds flying across a clear blue sky', caption: 'Birds over the far field', category: 'fields' },
 
   /* craft */
-  { src: '/assets/gallery/pottery.jpg?v=2', alt: 'A potter guiding a child at the wheel beneath the Farm School sign', caption: 'At the wheel with Gopi Ji', category: 'craft' },
-  { src: '/assets/gallery/artisan.jpg?v=2', alt: 'A potter and a visitor working together at the wheel in the studio', caption: 'In the studio with the potters', category: 'craft' },
+  { src: '/assets/gallery/pottery.jpg?v=2', alt: 'A potter guiding a child at the wheel beneath the Farm School sign', caption: 'At the wheel with Gopi Ji', category: 'craft' },
   { src: '/assets/gallery/weaving-craft.jpg?v=2', alt: 'Hands shaping clay on a checked tablecloth', caption: 'Clay, wedged and centred', category: 'craft' },
   { src: '/assets/gallery/cane-weaving.jpg?v=2', alt: 'A woman grinding grain on a stone mill while another woman watches', caption: 'Grain, ground by hand', category: 'community' },
   { src: '/assets/gallery/baskets.jpg?v=2', alt: 'Finished cane stools and baskets arranged under the thatched pavilion', caption: 'Finished work under the pavilion', category: 'craft' },
@@ -780,8 +779,7 @@ export const GALLERY: GalleryImage[] = [
   { src: '/assets/gallery/meal-close.jpg?v=2', alt: 'Plates of roti and curry beside a clay pot of rice', caption: 'Roti, dal and rice from the field', category: 'community' },
   { src: '/assets/gallery/circle-demo.jpg?v=2', alt: 'A group watching a cooking demonstration over a pot on the ground', caption: 'Cooking over the fire, step by step', category: 'community' },
   { src: '/assets/gallery/outdoor-learning.jpg?v=2', alt: 'A child drawing at a table during a session', caption: 'Drawing what the morning showed us', category: 'community' },
-  { src: '/assets/gallery/picnic-event.jpg?v=2', alt: 'Families at a community picnic on the farm', caption: 'Community picnic day', category: 'community' },
-  { src: '/assets/gallery/community.jpg?v=2', alt: 'Adults gathered at tables outdoors on the farm', caption: 'A slow Sunday with families', category: 'community' },
+  { src: '/assets/gallery/food-plate.jpg?v=2', alt: 'A plate of rice and curries beside a clay serving pot', caption: 'A plate from the farm kitchen', category: 'community' },
   { src: '/assets/gallery/celebration.jpg?v=2', alt: 'Children and adults at a long table decorated for a celebration', caption: 'A celebration under the trees', category: 'community' },
   { src: '/assets/gallery/cake.jpg?v=2', alt: 'A family cutting a pink cake at a table outdoors', caption: 'Cutting the cake', category: 'community' },
   { src: '/assets/gallery/festival-stall.jpg?v=2', alt: 'A thatched stall decorated with marigolds and clay pots', caption: 'The stall on a festival day', category: 'community' },
